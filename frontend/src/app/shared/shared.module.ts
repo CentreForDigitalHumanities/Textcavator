@@ -19,6 +19,7 @@ import { BackToTopButton } from './back-to-top-button/back-to-top-button.compone
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { ButtonLoadingDirective } from './button-loading/button-loading.directive';
 import { LoadingComponent } from './loading/loading.component';
+import { ChipsComponent } from './chips/chips.component';
 
 /** this should be imported by all other modules; provides basic building blocks
  * for the whole application
@@ -34,6 +35,7 @@ import { LoadingComponent } from './loading/loading.component';
         // shared components
         ButtonLoadingDirective,
         LoadingComponent,
+        ChipsComponent,
         DatePickerComponent,
         ErrorComponent,
         ToggleButtonDirective,
@@ -55,6 +57,7 @@ import { LoadingComponent } from './loading/loading.component';
     ], imports: [
         ButtonLoadingDirective,
         LoadingComponent,
+        ChipsComponent,
         ToggleButtonDirective,
         BackToTopButton,
         BrowserAnimationsModule,
