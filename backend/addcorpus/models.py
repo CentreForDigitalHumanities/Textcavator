@@ -319,6 +319,7 @@ class FieldDisplayTypes(models.TextChoices):
     BOOLEAN = (MappingType.BOOLEAN.value, 'boolean')
     GEO_POINT = (MappingType.GEO_POINT.value, 'geo_point')
     URL = ('url', 'url')
+    MEDIA = ('media', 'media')
 
 
 FIELD_VISUALIZATIONS = [
