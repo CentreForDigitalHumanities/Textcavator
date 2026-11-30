@@ -177,6 +177,29 @@ export const booleanFieldFactory = () =>
         normalize_whitespace: true,
     });
 
+export const mediaFieldFactory = () =>
+    new CorpusField({
+        name: 'scan',
+        display_name: 'Scan',
+        description: 'Scan facsimile',
+        display_type: 'media',
+        hidden: false,
+        sortable: false,
+        downloadable: false,
+        search_filter: null,
+        es_mapping: { type: 'object' },
+        results_overview: false,
+        searchable: false,
+        search_field_core: false,
+        csv_core: false,
+        visualizations: [],
+        visualization_sort: '',
+        indexed: true,
+        required: false,
+        language: '',
+        normalize_whitespace: false,
+    })
+
 
 export const corpusFactory = () =>
     new Corpus(
