@@ -26,6 +26,11 @@ def get_document_by_id(corpus_name: str, doc_id):
         return docs[0]
 
 
+def get_field_media_mimetype(corpus: Corpus, metadata: dict):
+    default_mimetype = corpus.configuration.scan_image_type
+    return metadata.get('type', default_mimetype)
+
+
 def get_field_media_path(corpus: Corpus, metadata: dict):
     if not 'path' in metadata:
         return
@@ -33,8 +38,7 @@ def get_field_media_path(corpus: Corpus, metadata: dict):
         return
 
     directory = corpus.configuration.data_directory
-    default_mimetype = corpus.configuration.scan_image_type
-    mimetype = metadata.get('type', default_mimetype)
+    mimetype = get_field_media_mimetype(corpus, metadata)
 
     if not mimetype:
         return

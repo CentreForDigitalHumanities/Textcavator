@@ -17,7 +17,7 @@ def test_media_corpus_value(media_mock_corpus, index_media_mock_corpus):
     assert hits(result)[0]['_source']['portrait'] == {'path': 'images/hamlet.png'}
 
 
-def test_media_views(client, media_mock_corpus, admin_client):
+def test_legacy_media_views(client, media_mock_corpus, admin_client):
     response = admin_client.post(
         '/api/request_media',
         {'corpus': media_mock_corpus, 'document': example_document},
@@ -31,3 +31,13 @@ def test_media_views(client, media_mock_corpus, admin_client):
     assert status.is_success(response.status_code)
     assert response.as_attachment == True
     assert response.filename == 'hamlet.png'
+
+
+def test_media_field_view(media_mock_corpus, index_media_mock_corpus, admin_client):
+    result = search(media_mock_corpus, MATCH_ALL)
+    doc_id = hits(result)[0]['_id']
+
+    response = admin_client.get(
+        f'/api/media_field/{media_mock_corpus}/{doc_id}/portrait/0/'
+    )
+    assert status.is_success(response.status_code)
