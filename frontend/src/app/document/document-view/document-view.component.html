@@ -49,7 +49,7 @@
     <div class="card">
         <div class="card-body">
             <ul ngbNav #nav="ngbNav" [activeId]="activeTab" class="nav-tabs mb-3">
-                @for (field of contentFields; track field) {
+                @for (field of contentFields; track field.name) {
                     <li [ngbNavItem]="fieldTabID(field)">
                         <button ngbNavLink>
                             <fa-icon [icon]="documentIcons.text" class="me-1" />
@@ -57,9 +57,19 @@
                         </button>
                         <ng-template ngbNavContent>
                             <ia-content-field
-                            [field]="field"
-                            [document]="document"
-                            [showEntities]="showEntities" />
+                                [field]="field"
+                                [document]="document"
+                                [showEntities]="showEntities" />
+                        </ng-template>
+                    </li>
+                }
+                @for (field of mediaFields; track field.name) {
+                    <li [ngbNavItem]="fieldTabID(field)">
+                        <button ngbNavLink>
+                            <fa-icon [icon]="documentIcons.scan" class="me-1" />
+                            {{field.displayName}}
+                        </button>
+                        <ng-template ngbNavContent>
                         </ng-template>
                     </li>
                 }

@@ -46,8 +46,12 @@ export class DocumentViewComponent implements OnChanges {
         return this.corpus.fields.filter(field => !field.hidden && field.displayType === 'text_content');
     }
 
+    get mediaFields() {
+        return this.corpus.fields.filter(field => !field.hidden && field.displayType === 'media');
+    }
+
     get propertyFields() {
-        return this.corpus.fields.filter(field => !field.hidden && field.displayType !== 'text_content');
+        return this.corpus.fields.filter(field => !field.hidden && !this.showAsTab(field));
     }
 
     get showScanTab() {
@@ -74,6 +78,10 @@ export class DocumentViewComponent implements OnChanges {
 
     fieldTabID(field: CorpusField) {
         return `field-${field.name}`;
+    }
+
+    showAsTab(field: CorpusField) {
+        return ['text_content', 'media'].includes(field.displayType);
     }
 
 }
