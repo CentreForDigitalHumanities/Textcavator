@@ -1,1 +1,10 @@
-<p>media-field works!</p>
+@let items = attachments();
+
+@if (items.length) {
+    @for (item of attachments(); track $index) {
+        <code><pre>{{ item | json }}</pre></code>
+    }
+} @else {
+    <p><i>No value</i></p>
+}
+
