@@ -1,13 +1,21 @@
 from rest_framework import status
+from es.search import search, hits
+from visualization.query import MATCH_ALL
 
 example_document = {
     'fieldValues': {
         'character': 'HAMLET',
         'lines': 'Whither wilt thou lead me? Speak, I\'ll go no further.',
+        'portrait': {'path': 'images/hamlet.png'}
     }
 }
 
 expected_url = f'/api/get_media?corpus=media-mock-corpus&image_path=images%2Fhamlet.png'
+
+def test_media_corpus_value(media_mock_corpus, index_media_mock_corpus):
+    result = search(media_mock_corpus, MATCH_ALL)
+    assert hits(result)[0]['_source']['portrait'] == {'path': 'images/hamlet.png'}
+
 
 def test_media_views(client, media_mock_corpus, admin_client):
     response = admin_client.post(
