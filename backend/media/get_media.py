@@ -1,7 +1,9 @@
+from addcorpus.models import Corpus
 from es.search import search, hits
+from api.utils import find_media_file
 
 
-def get_field_media_data(corpus_name: str, field_name: str, doc_id: str, index: int):
+def get_field_media_metadata(corpus_name: str, field_name: str, doc_id: str, index: int):
     doc = get_document_by_id(corpus_name, doc_id)
     if doc:
         value = doc['_source'].get(field_name)
@@ -22,3 +24,20 @@ def get_document_by_id(corpus_name: str, doc_id):
     result = search(corpus_name, query)
     if docs := hits(result):
         return docs[0]
+
+
+def get_field_media_path(corpus: Corpus, metadata: dict):
+    if not 'path' in metadata:
+        return
+    if not corpus.configuration.data_directory:
+        return
+
+    directory = corpus.configuration.data_directory
+    default_mimetype = corpus.configuration.scan_image_type
+    mimetype = metadata.get('type', default_mimetype)
+
+    if not mimetype:
+        return
+
+    return find_media_file(directory, metadata['path'], mimetype)
+
