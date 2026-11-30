@@ -111,3 +111,13 @@ def geo_mapping():
 
 def non_indexed_text_mapping():
     return {'type': 'text', 'index': False}
+
+
+def media_attachment_mapping():
+    return {
+        'type': 'object',
+        'dynamic': 'false',
+        'properties': {
+            'path': non_indexed_text_mapping(),
+        }
+    }
