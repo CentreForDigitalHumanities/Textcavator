@@ -1,8 +1,8 @@
 import os
 
 from addcorpus.python_corpora.corpus import FieldDefinition
-from addcorpus.es_mappings import media_attachment_mapping
-from textcavator_readers.extract import CSV, Pass, Constant
+from addcorpus.es_mappings import media_attachment_mapping, keyword_mapping
+from textcavator_readers.extract import CSV, Pass, Constant, Order
 from corpora_test.basic.corpus import ExampleCorpus
 from media.media_url import media_url
 
@@ -30,6 +30,13 @@ class MediaMockCorpus(ExampleCorpus):
 
     fields = [
         *ExampleCorpus.fields,
+        FieldDefinition(
+            name='id',
+            display_name='ID',
+            es_mapping=keyword_mapping(),
+            hidden=True,
+            extractor=Order(),
+        ),
         FieldDefinition(
             name='portrait',
             display_name='Portrait',
