@@ -1,21 +1,27 @@
 @let items = attachments();
 
 @if (items.length) {
-    @for (item of attachments(); track $index) {
+    @for (item of attachments(); track $index; let index = $index) {
         @let mimeType = getMimeType(item);
+        @let url = getUrl(item, index);
         @switch (mimeType) {
             @case('image/jpeg')
-            @case ('image/png') {
+            @case('image/png') {
                 Image:
-                <code><pre>{{ item | json }}</pre></code>
+                <img [src]="url">
             }
             @case('application/pdf') {
                 PDF file:
                 <code><pre>{{ item | json }}</pre></code>
             }
             @default {
-                Unknown type:
-                <code><pre>{{ item | json }}</pre></code>
+                <p>
+                    This file type is not supported, but you can download the file:
+                </p>
+                <a [href]="url" class="btn btn-primary">
+                    <fa-icon [icon]="actionIcons.download" />
+                    Download file
+                </a>
             }
         }
     }

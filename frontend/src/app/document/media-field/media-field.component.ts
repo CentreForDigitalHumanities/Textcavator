@@ -1,6 +1,8 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { Corpus, CorpusField, FoundDocument } from '@app/models';
 import { DocumentMedia } from '@app/models/media';
+import { ApiService } from '@app/services';
+import { actionIcons } from '@app/shared/icons';
 import _ from 'lodash';
 
 @Component({
@@ -28,10 +30,26 @@ export class MediaFieldComponent {
         }
     });
 
+    actionIcons = actionIcons;
+
+    private apiService = inject(ApiService);
+
     getMimeType(attachment: DocumentMedia): string {
         if (attachment.type) {
             return attachment.type;
         }
         return this.corpus().scanImageType;
+    }
+
+    getUrl(attachment: DocumentMedia, index: number): string {
+        if (attachment.url) {
+            return attachment.url;
+        }
+        return this.apiService.mediaPath(
+            this.corpus().name,
+            this.document().id,
+            this.field().name,
+            index,
+        );
     }
 }
