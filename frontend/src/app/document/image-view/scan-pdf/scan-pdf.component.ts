@@ -21,6 +21,7 @@ export class ScanPdfComponent implements OnChanges {
     public page: number;
 
     public isLoaded = false;
+    errorMessage: string;
 
     constructor() { }
 
@@ -42,5 +43,6 @@ export class ScanPdfComponent implements OnChanges {
 
     onError(error: any) {
         console.error(error);
+        this.pdfNotFound = true;
     }
 }

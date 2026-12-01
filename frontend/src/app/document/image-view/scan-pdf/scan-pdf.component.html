@@ -14,5 +14,11 @@
         style="display:block;width: 100%; height: 75vh">
       </pdf-viewer>
     }
-  </div>
+</div>
+} @else {
+    <div class="alert alert-danger" role="status">
+        <div class="alert-body">
+            Could not retrieve PDF file.
+        </div>
+    </div>
 }
