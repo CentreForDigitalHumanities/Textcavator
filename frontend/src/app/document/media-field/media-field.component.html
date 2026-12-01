@@ -11,7 +11,7 @@
             }
             @case('application/pdf') {
                 PDF file:
-                <code><pre>{{ item | json }}</pre></code>
+                <ia-scan-pdf [imagePaths]="[url]" [showPage]="0" />
             }
             @default {
                 <p>
@@ -25,5 +25,5 @@
         }
     }
 } @else {
-    <p><i>No value</i></p>
+    <p><i>No media.</i></p>
 }
