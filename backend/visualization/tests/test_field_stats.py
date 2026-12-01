@@ -11,6 +11,11 @@ def test_count(small_mock_corpus, es_client, index_small_mock_corpus, small_mock
     assert count_total(es_client, small_mock_corpus) == total_docs
 
 
+def test_count_media(media_mock_corpus, es_client, index_media_mock_corpus):
+    count = count_field(es_client, media_mock_corpus, 'portrait')
+    assert count == 10
+
+
 def test_report(small_mock_corpus, es_client, index_small_mock_corpus, small_mock_corpus_specs):
     report = report_coverage(small_mock_corpus)
 

@@ -118,6 +118,8 @@ def media_attachment_mapping():
         'type': 'object',
         'dynamic': 'false',
         'properties': {
-            'path': non_indexed_text_mapping(),
+            'path': keyword_mapping(),
+            'url': keyword_mapping(),
+            'type': keyword_mapping(),
         }
     }
