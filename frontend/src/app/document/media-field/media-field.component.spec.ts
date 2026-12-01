@@ -3,6 +3,9 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MediaFieldComponent } from './media-field.component';
 import { corpusFactory, mediaFieldFactory } from '@mock-data/corpus';
 import { exampleValues, makeDocument } from '@mock-data/constructor-helpers';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { ImageViewModule } from '../image-view/image-view.module';
 
 describe('MediaFieldComponent', () => {
     let component: MediaFieldComponent;
@@ -10,7 +13,8 @@ describe('MediaFieldComponent', () => {
 
     beforeEach(async () => {
         await TestBed.configureTestingModule({
-            declarations: [MediaFieldComponent]
+            declarations: [MediaFieldComponent],
+            imports: [NgbModule, FontAwesomeModule, ImageViewModule]
         })
             .compileComponents();
 
