@@ -55,7 +55,7 @@ export class DocumentViewComponent implements OnChanges {
     }
 
     get showScanTab() {
-        return !!this.corpus.scanImageType;
+        return this.corpus.legacyMediaAPI;
     }
 
     ngOnChanges(changes: SimpleChanges): void {
