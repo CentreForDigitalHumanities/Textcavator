@@ -2,9 +2,23 @@
 
 @if (items.length) {
     @for (item of attachments(); track $index) {
-        <code><pre>{{ item | json }}</pre></code>
+        @let mimeType = getMimeType(item);
+        @switch (mimeType) {
+            @case('image/jpeg')
+            @case ('image/png') {
+                Image:
+                <code><pre>{{ item | json }}</pre></code>
+            }
+            @case('application/pdf') {
+                PDF file:
+                <code><pre>{{ item | json }}</pre></code>
+            }
+            @default {
+                Unknown type:
+                <code><pre>{{ item | json }}</pre></code>
+            }
+        }
     }
 } @else {
     <p><i>No value</i></p>
 }
-

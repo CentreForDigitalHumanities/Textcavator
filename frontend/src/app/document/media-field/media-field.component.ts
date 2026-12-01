@@ -1,5 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 import { Corpus, CorpusField, FoundDocument } from '@app/models';
+import { DocumentMedia } from '@app/models/media';
 import _ from 'lodash';
 
 @Component({
@@ -13,8 +14,10 @@ export class MediaFieldComponent {
     field = input.required<CorpusField>();
     document = input.required<FoundDocument>();
 
-    value = computed(() => this.document().fieldValue(this.field()));
-    attachments = computed(() => {
+    value = computed<DocumentMedia[] | DocumentMedia | null>(
+        () => this.document().fieldValue(this.field())
+    );
+    attachments = computed<DocumentMedia[]>(() => {
         const value = this.value();
         if (_.isArray(value)) {
             return value;
@@ -24,4 +27,11 @@ export class MediaFieldComponent {
             return [];
         }
     });
+
+    getMimeType(attachment: DocumentMedia): string {
+        if (attachment.type) {
+            return attachment.type;
+        }
+        return this.corpus().scanImageType;
+    }
 }
