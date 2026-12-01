@@ -8,12 +8,12 @@ from addcorpus.permissions import (CanSearchCorpus,
 from api.utils import check_json_keys, find_media_file
 from django.http.response import FileResponse
 from rest_framework.exceptions import APIException, NotFound, ParseError
-from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from media.get_media import (
     get_field_media_metadata, get_field_media_mimetype, get_field_media_path
 )
+from media.permissions import CorpusMediaAPIEnabled
 
 logger = logging.getLogger()
 
@@ -23,7 +23,7 @@ class GetMediaLegacyView(APIView):
     Return the image/pdf of a document
     '''
 
-    permission_classes = [CanSearchCorpus]
+    permission_classes = [CanSearchCorpus, CorpusMediaAPIEnabled]
 
     def get(self, request, *args, **kwargs):
         corpus_name = corpus_name_from_request(request)
@@ -65,7 +65,7 @@ class MediaMetadataView(APIView):
     Return metadata on the media for a document
     '''
 
-    permission_classes = [CanSearchCorpus]
+    permission_classes = [CanSearchCorpus, CorpusMediaAPIEnabled]
 
     def post(self, request, *args, **kwargs):
         corpus_name = corpus_name_from_request(request)

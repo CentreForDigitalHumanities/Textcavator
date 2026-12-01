@@ -35,6 +35,7 @@ class Times(XMLCorpusDefinition):
     es_index = 'times'
     image = 'times.jpg'
     scan_image_type = 'image/png'
+    legacy_media_api = True
     description_page = 'times.md'
     citation_page = 'citation.md'
     languages = ['en']

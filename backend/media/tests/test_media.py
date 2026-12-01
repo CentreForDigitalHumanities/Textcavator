@@ -1,6 +1,7 @@
 from rest_framework import status
 from es.search import search, hits
 from visualization.query import MATCH_ALL
+from addcorpus.models import Corpus
 
 example_document = {
     'fieldValues': {
@@ -18,6 +19,20 @@ def test_media_corpus_content(media_mock_corpus, index_media_mock_corpus):
 
 
 def test_legacy_media_views(client, media_mock_corpus, admin_client):
+    # API not enabled
+    response = admin_client.post(
+        '/api/request_media',
+        {'corpus': media_mock_corpus, 'document': example_document},
+        content_type='application/json'
+    )
+    assert status.is_client_error(response.status_code)
+
+    # enable legacy API
+    corpus = Corpus.objects.get(name=media_mock_corpus)
+    corpus.configuration.legacy_media_api = True
+    corpus.configuration.save()
+
+    # request metadata
     response = admin_client.post(
         '/api/request_media',
         {'corpus': media_mock_corpus, 'document': example_document},
@@ -27,6 +42,7 @@ def test_legacy_media_views(client, media_mock_corpus, admin_client):
     url = response.data['media'][0]
     assert url == expected_url
 
+    # request file content
     response = client.get(url)
     assert status.is_success(response.status_code)
     assert response.as_attachment == True
