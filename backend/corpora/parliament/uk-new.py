@@ -180,7 +180,7 @@ class ParliamentUKNew(Parliament, XMLCorpusDefinition):
 
     def sources(self, start: datetime, end: datetime):
         metadata = {}
-        with open(os.path.join(self.data_directory, 'merged_metadata_twfy_keys.json'), 'r', encoding='utf-8') as file:
+        with open(os.path.join(self.data_directory, 'cleaned_metadata_twfy_keys_w_edu.json'), 'r', encoding='utf-8') as file:
              all_person_metadata = json.load(file)
 
         for directory in [dir for dir in Path(self.data_directory).iterdir() if dir.is_dir()]:
@@ -353,6 +353,23 @@ class ParliamentUKNew(Parliament, XMLCorpusDefinition):
         attribute='type'
     )
 
+
+    speaker_education = FieldDefinition(
+        name = "speaker_education",
+        display_name = "Speaker Education",
+        description = "Institutions at which the speaker has studied",
+        es_mapping = keyword_mapping(),
+        extractor=Combined(
+            Metadata('speaker_metadata'),
+            XML(attribute='person_id'),
+            XML(attribute='speakername'),
+            Constant('education'),
+            transform=lookup_person_attribute
+        )
+    )
+    speaker_education.search_filter = MultipleChoiceFilter(option_count=1000)
+
+
     def __init__(self):
         self.fields = [
             self.country, self.date,
@@ -365,5 +382,6 @@ class ParliamentUKNew(Parliament, XMLCorpusDefinition):
             self.speaker_gender, self.speaker_birthdate,
             self.speaker_deathdate, self.speaker_birthplace,
             self.speaker_wikidata, self.ministerial_role,
-            self.parliamentary_role, self.party
+            self.parliamentary_role, self.party,
+            self.speaker_education
         ]

@@ -7,7 +7,8 @@ import csv
 import re
 
 from textcavator_readers.extract import Combined, Constant, CSV, Metadata, Pass
-from addcorpus.python_corpora.corpus import CSVCorpusDefinition
+from addcorpus.python_corpora.corpus import CSVCorpusDefinition, FieldDefinition
+from addcorpus.es_mappings import keyword_mapping
 from addcorpus.python_corpora.filters import MultipleChoiceFilter, DateFilter
 from corpora.parliament.parliament import Parliament
 import corpora.parliament.utils.field_defaults as field_defaults
@@ -103,7 +104,7 @@ class ParliamentUK(Parliament, CSVCorpusDefinition):
 
     def sources(self, start, end):
         logger = logging.getLogger('indexing')
-        with open(os.path.join(self.data_directory, 'merged_metadata_twfy_keys.json'), 'r', encoding='utf-8') as file:
+        with open(os.path.join(self.data_directory, 'cleaned_metadata_twfy_keys_w_edu.json'), 'r', encoding='utf-8') as file:
              all_person_metadata = json.load(file)
 
         for csv_file in sorted(glob('{}/*.csv'.format(self.data_directory))):
@@ -261,6 +262,20 @@ class ParliamentUK(Parliament, CSVCorpusDefinition):
     sequence = field_defaults.sequence()
     sequence.extractor = CSV('sequence')
 
+    speaker_education = FieldDefinition(
+        name = "speaker_education",
+        display_name = "Speaker Education",
+        description = "Institutions at which the speaker has studied",
+        es_mapping = keyword_mapping(),
+        extractor=Combined(
+            CSV('speaker_name'),
+            Metadata('metadata_this_year'),
+            Constant('education'),
+            transform=lookup_variable
+        )
+    )
+    speaker_education.search_filter = MultipleChoiceFilter(option_count=1000)
+
     def __init__(self):
         self.fields = [
             self.country, self.date,
@@ -275,5 +290,5 @@ class ParliamentUK(Parliament, CSVCorpusDefinition):
             self.speaker_wikidata,
             self.ministerial_role,
             self.parliamentary_role,
-            self.party,
+            self.party, self.speaker_education
         ]
