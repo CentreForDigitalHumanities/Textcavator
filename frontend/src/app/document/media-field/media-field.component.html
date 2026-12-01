@@ -16,8 +16,7 @@
                             <ia-scan-image [imagePaths]="[url]" [showPage]="0" />
                         }
                         @case('application/pdf') {
-                            PDF file:
-                            <ia-scan-pdf [imagePaths]="[url]" [showPage]="0" />
+                            <ia-scan-pdf [imagePaths]="[url]" [showPage]="0" [showAll]="true" />
                         }
                         @default {
                             <p>
