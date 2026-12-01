@@ -7,8 +7,7 @@
         @switch (mimeType) {
             @case('image/jpeg')
             @case('image/png') {
-                Image:
-                <img [src]="url">
+                <ia-scan-image [imagePaths]="[url]" [showPage]="0" />
             }
             @case('application/pdf') {
                 PDF file:
