@@ -62,10 +62,18 @@ def find_current_positions(positions, datestring):
             current_position_list.append(position)
     return current_position_list
 
+def check_for_gold(positions):
+    for position in positions:
+        if 'gold' in position:
+            return position
+
 def lookup_current_ministerial_position(lookup_tuple):
     name, metadata, date = lookup_tuple
     if name in metadata:
         current_positions = find_current_positions(metadata[name]['positions'], date)
+        gold = check_for_gold(current_positions)
+        if gold:  # if gold-standard manually corrected position, return that always
+            return gold['positionLabel']
         for position in current_positions:
             if position['minister']:
                 return position['positionLabel']

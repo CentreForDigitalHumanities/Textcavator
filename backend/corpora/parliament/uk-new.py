@@ -124,10 +124,18 @@ def find_current_positions(metadata_dict, date):
     return current_positions
 
 
+def check_for_gold(positions):
+    for position in positions:
+        if 'gold' in position:
+            return position
+
 def lookup_current_ministerial_position(lookup_tuple):
     positions_dict, id, name = lookup_tuple
     id = id.split('/')[-1] if id else None
-    if id in  positions_dict:
+    if id in positions_dict:
+        gold = check_for_gold(positions_dict[id])
+        if gold:
+            return gold['positionLabel']
         for position in positions_dict[id]:
             if position['minister']:
                 return position['positionLabel']
