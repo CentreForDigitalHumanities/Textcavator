@@ -19,10 +19,11 @@ Database-only corpora can include media attachments this way, but the option is 
 
 ## Attaching files (legacy API)
 
-The legacy API is only supported for Python corpora. To add attachments, a corpus must:
+The legacy API is only supported for Python corpora. To add attachments, the corpus class must:
 
-- Specify the `scan_image_type` for the corpus (the MIME type of all files).
-- Implement the method `request_media()` on the corpus class (see docstring in [addcorpus.python_corpora.corpus](../backend/addcorpus/python_corpora/corpus.py)).
+- Specify the `scan_image_type` attribute (the MIME type of all files).
+- Set the `legacy_media_api` attribute to `True`.
+- Implement the method `request_media()` (see docstring in [addcorpus.python_corpora.corpus](../backend/addcorpus/python_corpora/corpus.py)).
 
 Corpora can optionally implement `get_media()` to use custom logic for retrieving the file.
 
