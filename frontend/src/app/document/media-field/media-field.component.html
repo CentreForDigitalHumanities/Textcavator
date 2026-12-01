@@ -1,29 +1,39 @@
 @let items = attachments();
 
+
 @if (items.length) {
-    @for (item of attachments(); track $index; let index = $index) {
-        @let mimeType = getMimeType(item);
-        @let url = getUrl(item, index);
-        @switch (mimeType) {
-            @case('image/jpeg')
-            @case('image/png') {
-                <ia-scan-image [imagePaths]="[url]" [showPage]="0" />
-            }
-            @case('application/pdf') {
-                PDF file:
-                <ia-scan-pdf [imagePaths]="[url]" [showPage]="0" />
-            }
-            @default {
-                <p>
-                    This file type is not supported, but you can download the file:
-                </p>
-                <a [href]="url" class="btn btn-primary">
-                    <fa-icon [icon]="actionIcons.download" />
-                    Download file
-                </a>
-            }
+    <ul ngbNav #nav="ngbNav" class="nav-pills justify-content-center mb-3"
+        [hidden]="items.length < 2">
+        @for (item of attachments(); track $index; let index = $index) {
+            <li ngbNavItem>
+                <button ngbNavLink>{{index + 1}}</button>
+                <ng-template ngbNavContent>
+                    @let mimeType = getMimeType(item);
+                    @let url = getUrl(item, index);
+                    @switch (mimeType) {
+                        @case('image/jpeg')
+                        @case('image/png') {
+                            <ia-scan-image [imagePaths]="[url]" [showPage]="0" />
+                        }
+                        @case('application/pdf') {
+                            PDF file:
+                            <ia-scan-pdf [imagePaths]="[url]" [showPage]="0" />
+                        }
+                        @default {
+                            <p>
+                                This file type is not supported, but you can download the file:
+                            </p>
+                            <a [href]="url" class="btn btn-primary">
+                                <fa-icon [icon]="actionIcons.download" />
+                                Download file
+                            </a>
+                        }
+                    }
+                </ng-template>
+            </li>
         }
-    }
+    </ul>
+    <div [ngbNavOutlet]="nav"></div>
 } @else {
     <p><i>No media.</i></p>
 }
