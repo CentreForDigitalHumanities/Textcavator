@@ -25,13 +25,13 @@ celery[redis]==5.7.0
     #   -r requirements.in
     #   flower
     #   pytest-celery
-certifi==2026.10.23
+certifi==2026.11.20
     # via
     #   elastic-transport
     #   requests
 cffi==2.1.1
     # via cryptography
-charset-normalizer==3.5.2
+charset-normalizer==3.5.3
     # via requests
 click==8.5.1
     # via
@@ -46,7 +46,7 @@ click-plugins==1.1.1.2
     # via celery
 click-repl==0.4.1
     # via celery
-cloudpickle==3.1.2
+cloudpickle==3.1.3
     # via joblib
 cryptography==50.0.2
     # via
@@ -211,7 +211,7 @@ referencing==0.37.0
     # via
     #   jsonschema
     #   jsonschema-specifications
-regex==2026.11.15
+regex==2026.11.23
     # via nltk
 requests==2.34.2
     # via
@@ -234,7 +234,7 @@ six==1.17.0
     #   python-dateutil
 smart-open==9.0.6
     # via gensim
-soupsieve==4.1.1
+soupsieve==4.1.3
     # via beautifulsoup4
 sqlparse==0.6.1
     # via django
