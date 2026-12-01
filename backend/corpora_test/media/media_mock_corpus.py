@@ -2,7 +2,7 @@ import os
 
 from addcorpus.python_corpora.corpus import FieldDefinition
 from addcorpus.es_mappings import media_attachment_mapping
-from textcavator_readers.extract import CSV, Pass
+from textcavator_readers.extract import CSV, Pass, Constant
 from corpora_test.basic.corpus import ExampleCorpus
 from media.media_url import media_url
 
@@ -42,7 +42,16 @@ class MediaMockCorpus(ExampleCorpus):
                 ),
                 transform=lambda path: {'path': path}
             )
-        )
+        ),
+        FieldDefinition(
+            name='page',
+            display_name='Page',
+            es_mapping=media_attachment_mapping(),
+            display_type='media',
+            extractor=Constant(
+                {'path': 'pages/page.pdf', 'type': 'application/pdf'}
+            )
+        ),
     ]
 
     def request_media(self, document, corpus_name):

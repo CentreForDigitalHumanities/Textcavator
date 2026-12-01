@@ -37,7 +37,15 @@ def test_media_field_view(media_mock_corpus, index_media_mock_corpus, admin_clie
     result = search(media_mock_corpus, MATCH_ALL)
     doc_id = hits(result)[0]['_id']
 
-    response = admin_client.get(
+    image_response = admin_client.get(
         f'/api/media_field/{media_mock_corpus}/{doc_id}/portrait/0/'
     )
-    assert status.is_success(response.status_code)
+    assert status.is_success(image_response.status_code)
+    assert image_response.headers['Content-Type'] == 'image/png'
+
+
+    pdf_response = admin_client.get(
+        f'/api/media_field/{media_mock_corpus}/{doc_id}/page/0/'
+    )
+    assert status.is_success(pdf_response.status_code)
+    assert pdf_response.headers['Content-Type'] == 'application/pdf'
