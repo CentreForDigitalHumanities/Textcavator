@@ -21,13 +21,7 @@ export class MediaFieldComponent {
     );
     attachments = computed<DocumentMedia[]>(() => {
         const value = this.value();
-        if (_.isArray(value)) {
-            return value;
-        } else if (value) {
-            return [value];
-        } else {
-            return [];
-        }
+        return this.unpackArray(value).filter(this.hasContent)
     });
 
     actionIcons = actionIcons;
@@ -51,5 +45,19 @@ export class MediaFieldComponent {
             this.field().name,
             index,
         );
+    }
+
+    unpackArray(value: DocumentMedia[] | DocumentMedia | null): DocumentMedia[] {
+        if (_.isArray(value)) {
+            return value;
+        } else if (value) {
+            return [value];
+        } else {
+            return [];
+        }
+    }
+
+    hasContent(attachment: DocumentMedia): boolean {
+        return !!(attachment.path || attachment.url);
     }
 }

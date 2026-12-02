@@ -8,7 +8,7 @@
             <li ngbNavItem>
                 <button ngbNavLink>{{index + 1}}</button>
                 <ng-template ngbNavContent>
-                    @let mimeType = getMimeType(item);
+                    @let mimeType = getMimeType(item, corpus());
                     @let url = getUrl(item, index);
                     @switch (mimeType) {
                         @case('image/jpeg')
