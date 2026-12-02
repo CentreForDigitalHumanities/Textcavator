@@ -58,8 +58,12 @@ def find_current_positions(positions, datestring):
                 continue  # if it cannot convert the dates, do not include the position in the list
             if start_time < date < end_time:
                 current_position_list.append(position)
-        elif 'startTime' in position and datetime.strptime(position['startTime'][:10], "%Y-%m-%d") < date:
-            current_position_list.append(position)
+        elif 'startTime' in position:
+            try:
+                if datetime.strptime(position['startTime'][:10], "%Y-%m-%d") < date:
+                    current_position_list.append(position)
+            except:
+                continue
     return current_position_list
 
 def check_for_gold(positions):
