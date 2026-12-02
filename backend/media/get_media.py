@@ -32,7 +32,7 @@ def get_field_media_mimetype(corpus: Corpus, metadata: dict):
 
 
 def get_field_media_path(corpus: Corpus, metadata: dict):
-    if not 'path' in metadata:
+    if not metadata.get('path'):
         return
     if not corpus.configuration.data_directory:
         return
