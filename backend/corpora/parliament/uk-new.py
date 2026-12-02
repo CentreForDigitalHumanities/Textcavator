@@ -114,12 +114,16 @@ def find_current_positions(metadata_dict, date):
                 try:
                     date_range = (datetime.strptime(position['startTime'][:10], "%Y-%m-%d"),
                                 datetime.strptime(position['endTime'][:10], "%Y-%m-%d"))
-                except ValueError:
+                except (ValueError, TypeError):
                     continue #disregard missing dates
                 if date_range[0] < datetime.strptime(date, "%Y-%m-%d") < date_range[1]:
                     current_position_list.append(position)
             elif 'startTime' in position:
-                current_position_list.append(position)
+                try:
+                    if datetime.strptime(position['startTime'][:10], "%Y-%m-%d") < datetime.strptime(date, "%Y-%m-%d"):
+                        current_position_list.append(position)
+                except (ValueError, TypeError):
+                    continue
         current_positions[person] = current_position_list
     return current_positions
 
