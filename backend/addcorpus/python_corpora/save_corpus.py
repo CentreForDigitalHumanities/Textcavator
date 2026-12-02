@@ -67,6 +67,7 @@ def _copy_corpus_attributes(corpus_definition: CorpusDefinition, configuration: 
         'es_index',
         'languages',
         'scan_image_type',
+        'legacy_media_api',
         'title',
         'word_models_present',
         'default_sort',

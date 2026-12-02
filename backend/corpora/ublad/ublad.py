@@ -61,6 +61,7 @@ class UBlad(HTMLCorpusDefinition):
 
     image = 'ublad.jpg'
     scan_image_type = 'image/jpeg'
+    legacy_media_api = True
     allow_image_download = True
 
     document_context = {

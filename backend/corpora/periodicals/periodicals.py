@@ -32,6 +32,7 @@ class Periodicals(XMLCorpusDefinition):
     es_index = 'periodicals'
     image = 'Fleet_Street.jpg'
     scan_image_type = 'image/jpeg'
+    legacy_media_api = True
     description_page = '19thCenturyUKPeriodicals.md'
     languages = ['en']
     category = 'periodical'

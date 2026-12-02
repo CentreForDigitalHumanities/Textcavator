@@ -19,7 +19,8 @@ export class FieldInfoComponent implements OnInit {
         integer: 'numeric',
         float: 'numeric',
         date: 'date',
-        boolean: 'binary'
+        boolean: 'binary',
+        object: 'file attachment',
     };
 
     constructor() { }
