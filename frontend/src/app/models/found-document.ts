@@ -28,8 +28,17 @@ export class FoundDocument {
     /** tags created on the document */
     tags$: Observable<Tag[]>;
 
+    /**
+     * query parameters for a search request for the context of the document
+     *
+     * e.g. the publication it was a part of
+     */
+
+    contextQueryParams: any;
+
     /** named entities associated with the document */
     private tagsChanged$ = new Subject<void>();
+
 
     constructor(
         private tagService: TagService,
@@ -41,6 +50,9 @@ export class FoundDocument {
         this.relevance = hit._score / maxScore;
         this.fieldValues = Object.assign({ id: hit._id }, hit._source);
         this.highlight = hit.highlight;
+        if (this.hasContext) {
+            this.contextQueryParams = makeContextParams(this, this.corpus);
+        }
 
         const created$ = timer(0); // observable of the moment of construction (i.e. now)
 
@@ -72,15 +84,6 @@ export class FoundDocument {
             this.fieldValue.bind(this)
         );
         return _.every(contextValues, notBlank);
-    }
-
-    /**
-     * query parameters for a search request for the context of the document
-     *
-     * e.g. the publication it was a part of
-     */
-    get contextQueryParams() {
-        return makeContextParams(this, this.corpus);
     }
 
     fieldValue(field: CorpusField) {
