@@ -9,7 +9,7 @@ import re
 from textcavator_readers.extract import Combined, Constant, CSV, Metadata, Pass
 from addcorpus.python_corpora.corpus import CSVCorpusDefinition, FieldDefinition
 from addcorpus.es_mappings import keyword_mapping
-from addcorpus.python_corpora.filters import MultipleChoiceFilter, DateFilter
+from addcorpus.python_corpora.filters import MultipleChoiceFilter
 from corpora.parliament.parliament import Parliament
 import corpora.parliament.utils.field_defaults as field_defaults
 from corpora.utils.constants import document_context
@@ -41,7 +41,7 @@ def lookup_variable(metadata_tuple):
         return lookup_dict[name][variable]
 
 def transform_date_to_year(date):
-    if date:
+    if date and 'http' not in date:
         return date[0:4]
     else:
         return None
@@ -222,12 +222,15 @@ class ParliamentUK(Parliament, CSVCorpusDefinition):
     )
     speaker_death_year.visualizations = ['resultscount', 'termfrequency']
 
-    speaker_birthplace = field_defaults.speaker_birthplace()
-    speaker_birthplace.extractor = Combined(
+    speaker_birth_country = field_defaults.speaker_birth_country()
+    speaker_birth_country.extractor = Combined(
         CSV('speaker_name'),
         Metadata('metadata_this_year'),
-        Constant('birthPlaceLabel'),
+        Constant('birthCountry'),
         transform=lookup_variable
+    )
+    speaker_birth_country.search_filter = MultipleChoiceFilter(
+        description="Search only in speeches from speakers from a specific country"
     )
 
     speaker_wikidata = field_defaults.speaker_wikidata()
@@ -298,7 +301,7 @@ class ParliamentUK(Parliament, CSVCorpusDefinition):
             self.sequence,
             self.speaker, self.speaker_id,
             self.speaker_gender, self.speaker_birth_year,
-            self.speaker_death_year, self.speaker_birthplace,
+            self.speaker_death_year, self.speaker_birth_country,
             self.speaker_wikidata,
             self.ministerial_role,
             self.parliamentary_role,

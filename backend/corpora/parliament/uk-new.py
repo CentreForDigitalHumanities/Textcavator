@@ -14,6 +14,7 @@ from textcavator_readers.extract import Constant, XML, Metadata, Cache, Combined
 
 from addcorpus.python_corpora.corpus import XMLCorpusDefinition, FieldDefinition
 from addcorpus.python_corpora.filters import MultipleChoiceFilter
+from corpora.parliament.uk import transform_date_to_year
 from addcorpus.es_mappings import keyword_mapping, text_mapping, date_mapping, main_content_mapping
 from corpora.parliament.parliament import Parliament
 import corpora.parliament.utils.field_defaults as field_defaults
@@ -98,10 +99,10 @@ def lookup_person_attribute(lookup_tuple):
     else:
         return None
 
-def lookup_person_atttribute_date(lookup_tuple):
+def lookup_person_attribute_year(lookup_tuple):
     date_string = lookup_person_attribute(lookup_tuple)
     if date_string:
-        return date_string[:10]
+        return transform_date_to_year(date_string[:10])
     else:
         return None
 
@@ -270,46 +271,34 @@ class ParliamentUKNew(Parliament, XMLCorpusDefinition):
         option_count=10
     )
 
-    speaker_birthdate = FieldDefinition(
-        name = 'speaker_birthdate',
-        display_name = 'Speaker birth date',
-        description= 'Date at which the speaker was born',
-        es_mapping=date_mapping(),
-    )
-    speaker_birthdate.extractor = Combined(
+    speaker_birth_year = field_defaults.speaker_birth_year()
+    speaker_birth_year.extractor = Combined(
         Metadata('speaker_metadata'),
         XML(attribute='person_id'),
         XML(attribute='speakername'),
         Constant('birthdate'),
-        transform=lookup_person_atttribute_date
+        transform=lookup_person_attribute_year
     )
 
-    speaker_deathdate = FieldDefinition(
-        name = 'speaker_deathdate',
-        display_name = 'Speaker death date',
-        description= 'Date at which the speaker was born',
-        es_mapping=date_mapping(),
-    )
-    speaker_deathdate.extractor = Combined(
+    speaker_death_year = field_defaults.speaker_death_year()
+    speaker_death_year.extractor = Combined(
         Metadata('speaker_metadata'),
         XML(attribute='person_id'),
         XML(attribute='speakername'),
         Constant('deathdate'),
-        transform=lookup_person_atttribute_date
+        transform=lookup_person_attribute_year
     )
-
-    speaker_birthplace = FieldDefinition(
-        name = 'speaker_birthplace',
-        display_name = 'Speaker birthplace',
-        description= 'Place where the speaker was born',
-        es_mapping=keyword_mapping(),
-    )
-    speaker_birthplace.extractor = Combined(
+    
+    speaker_birth_country = field_defaults.speaker_birth_country()
+    speaker_birth_country.extractor = Combined(
         Metadata('speaker_metadata'),
         XML(attribute='person_id'),
         XML(attribute='speakername'),
-        Constant('birthPlaceLabel'),
+        Constant('birthCountry'),
         transform=lookup_person_attribute
+    )
+    speaker_birth_country.search_filter = MultipleChoiceFilter(
+        description="Search only in speeches from speakers from a specific country"
     )
 
     speaker_wikidata = field_defaults.speaker_wikidata()
@@ -391,8 +380,8 @@ class ParliamentUKNew(Parliament, XMLCorpusDefinition):
             self.speech, self.speech_id,
             self.speech_type,
             self.speaker, self.speaker_id,
-            self.speaker_gender, self.speaker_birthdate,
-            self.speaker_deathdate, self.speaker_birthplace,
+            self.speaker_gender, self.speaker_birth_year,
+            self.speaker_death_year, self.speaker_birth_country,
             self.speaker_wikidata, self.ministerial_role,
             self.parliamentary_role, self.party,
             self.speaker_education
