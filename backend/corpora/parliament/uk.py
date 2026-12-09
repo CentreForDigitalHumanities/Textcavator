@@ -88,6 +88,8 @@ def lookup_current_parliamentary_position(lookup_tuple):
         current_positions = find_current_positions(metadata[name]['positions'], date)
         for position in current_positions:
             if position['member_parliament']:
+                if re.match(r"member of the \d+.. Parliament of the United Kingdom", position['positionLabel']):
+                    return 'member of the House of Commons'
                 return position['positionLabel']
 
 def lookup_current_party(lookup_tuple):

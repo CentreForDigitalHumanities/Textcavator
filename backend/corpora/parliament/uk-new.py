@@ -159,6 +159,8 @@ def lookup_current_parliamentary_position(lookup_tuple):
     current_positions = get_current_positions(positions_dict, id)
     for position in current_positions:
         if position['member_parliament']:
+            if re.match(r"member of the \d+.. Parliament of the United Kingdom", position['positionLabel']):
+                    return 'member of the House of Commons'
             return position['positionLabel']
     return None
 
