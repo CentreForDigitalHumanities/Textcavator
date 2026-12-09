@@ -4,12 +4,10 @@ updates:
     directory: "/frontend/"
     schedule:
       interval: "weekly"
-    allow:
-      - update-types: ["version-update:semver-patch", "version-update:semver-minor"]
+    open-pull-requests-limit: 0
 
   - package-ecosystem: "pip"
     directory: "/backend/"
     schedule:
       interval: "weekly"
-    allow:
-      - update-types: ["version-update:semver-patch", "version-update:semver-minor"]
+    open-pull-requests-limit: 0
