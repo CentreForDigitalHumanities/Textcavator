@@ -44,7 +44,7 @@
                 <h2 class="mb-3 fs-5">Steps</h2>
                 <ul ngbNav #nav="ngbNav" class="nav flex-column nav-pills nav-fill"
                     [activeId]="activeStep$ | async"
-                    (activeIdChange)="onActiveIndexChange($event)">
+                    (activeIdChange)="onActiveStepChange($event)">
                     @for (step of steps$ | async; let index = $index; track $index) {
                         <li [ngbNavItem]="index" [disabled]="step.disabled">
                             <button ngbNavLink class="text-start">

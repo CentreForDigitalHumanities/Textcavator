@@ -53,18 +53,19 @@ export class CorpusFormComponent {
         });
     }
 
-    onActiveIndexChange(event: number) {
+    onActiveStepChange(event: number) {
         this.corpusDefService.activateStep(event);
-        setTimeout(() => this.focusOnHeader());
+        setTimeout(() => this.scrollToHeader());
     }
 
     toNext() {
         this.corpusDefService.activateStep(this.corpusDefService.activeStep$.value + 1);
-        setTimeout(() => this.focusOnHeader());
+        setTimeout(() => this.scrollToHeader());
     }
 
-    focusOnHeader() {
+    scrollToHeader() {
         const header = this.subformHeader();
-        header?.nativeElement.focus();
+        const element = header?.nativeElement;
+        window.scrollTo(element.offsetLeft, element.offsetTop);
     }
 }
