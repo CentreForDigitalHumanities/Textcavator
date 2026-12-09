@@ -103,16 +103,16 @@ def lookup_current_party(lookup_tuple):
                         return position[label]
 
 
-class ParliamentUK(Parliament, CSVCorpusDefinition):
+class ParliamentUKOld(Parliament, CSVCorpusDefinition):
     title = 'People & Parliament (UK)'
     description = "Speeches from the House of Lords and House of Commons"
     min_date = datetime(year=1803, month=1, day=1)
     max_date = datetime(year=2021, month=12, day=31)
-    es_index = 'parliament-uk'
+    es_index = 'parliament-uk-old'
 
     image = 'uk.jpeg'
     languages = ['en']
-    description_page = 'uk.md'
+    description_page = 'uk-old.md'
     field_entry = 'speech_id'
     document_context = document_context()
 

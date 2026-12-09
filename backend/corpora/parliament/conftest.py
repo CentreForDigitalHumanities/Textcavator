@@ -12,7 +12,7 @@ here = os.path.abspath(os.path.dirname(__file__))
 @pytest.fixture()
 def parliament_corpora_settings(settings):
     settings.CORPORA = {
-        'parliament-uk': 'corpora.parliament.uk.ParliamentUK',
+        'parliament-uk-old': 'corpora.parliament.uk_old.ParliamentUKOld',
         'parliament-netherlands': 'corpora.parliament.netherlands.ParliamentNetherlands',
         'parliament-canada': 'corpora.parliament.canada.ParliamentCanada',
         'parliament-germany-new': 'corpora.parliament.germany-new.ParliamentGermanyNew',

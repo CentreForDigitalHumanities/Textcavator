@@ -14,8 +14,8 @@ from textcavator_readers.extract import Constant, XML, Metadata, Cache, Combined
 
 from addcorpus.python_corpora.corpus import XMLCorpusDefinition, FieldDefinition
 from addcorpus.python_corpora.filters import MultipleChoiceFilter
-from corpora.parliament.uk import transform_date_to_year
-from addcorpus.es_mappings import keyword_mapping, text_mapping, date_mapping, main_content_mapping
+from corpora.parliament.uk_old import transform_date_to_year
+from addcorpus.es_mappings import keyword_mapping
 from corpora.parliament.parliament import Parliament
 import corpora.parliament.utils.field_defaults as field_defaults
 from corpora.utils.constants import document_context

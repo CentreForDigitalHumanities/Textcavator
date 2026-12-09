@@ -1,9 +1,9 @@
 from datetime import datetime
-from corpora.parliament.uk import ParliamentUK
+from corpora.parliament.uk_old import ParliamentUKOld
 from corpora.utils.constants import document_context
 
 
-class ParliamentUKMerged(ParliamentUK):
+class ParliamentUKMerged(ParliamentUKOld):
     title = 'UK Parliamentary Debates'
     description = "Speeches from the House of Lords and House of Commons"
     min_date = datetime(year=1803, month=1, day=1)
@@ -16,4 +16,4 @@ class ParliamentUKMerged(ParliamentUK):
     field_entry = 'speech_id'
     document_context = document_context()
 
-    fields = ParliamentUK.fields
+    fields = ParliamentUKOld.fields

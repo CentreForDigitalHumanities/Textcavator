@@ -8,7 +8,7 @@ from corpora.utils.constants import document_context
 from textcavator_readers.extract import Constant, CSV
 from addcorpus.python_corpora.corpus import CSVCorpusDefinition
 import corpora.parliament.utils.field_defaults as field_defaults
-from corpora.parliament.uk import format_house
+from corpora.parliament.uk_old import format_house
 
 class ParliamentCanada(Parliament, CSVCorpusDefinition):
     title = 'People & Parliament (Canada)'
