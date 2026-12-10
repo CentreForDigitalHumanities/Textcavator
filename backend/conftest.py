@@ -271,6 +271,12 @@ def index_json_mock_corpus(db, es_client: Elasticsearch, json_mock_corpus: Corpu
 
 
 @pytest.fixture()
+def index_media_mock_corpus(db, es_client: Elasticsearch, media_mock_corpus: str, test_index_cleanup):
+    _index_test_corpus(es_client, media_mock_corpus)
+
+
+
+@pytest.fixture()
 def json_corpus_definition():
     path = os.path.join(settings.BASE_DIR, 'corpora_test', 'basic', 'corpus.json')
     with open(path) as f:

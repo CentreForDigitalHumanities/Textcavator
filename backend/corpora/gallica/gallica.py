@@ -48,6 +48,7 @@ class Gallica(XMLCorpusDefinition):
     data_url = "https://gallica.bnf.fr"
     corpus_id = ""  # each corpus on Gallica has an "ark" id
     scan_image_type = "image/jpeg"
+    legacy_media_api = True
     n_retries = 5
     data_directory = op.dirname(
         op.abspath(__file__)

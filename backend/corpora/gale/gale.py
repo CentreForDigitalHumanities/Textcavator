@@ -119,6 +119,7 @@ class GaleCorpus(XMLCorpusDefinition):
 
     language = 'en'
     scan_image_type = 'image/png'
+    legacy_media_api = True
 
     metadata_corpus = GaleMetadata
 

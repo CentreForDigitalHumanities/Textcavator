@@ -19,6 +19,7 @@ This directory contains documentation for developers.
 - [Indexing in deployment](./Indexing-on-server.md)
 - [Corpus validation](./Corpus-validation.md)
 - [Writing documentation for corpora](./Corpus-documentation.md)
+- [Adding media attachments to documents](./Document_media.md)
 
 ## Feature development
 

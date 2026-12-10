@@ -61,6 +61,7 @@ class Economist(GaleCorpus):
     category = 'periodical'
 
     scan_image_type = 'image/jpeg'
+    legacy_media_api = True
 
     metadata_corpus = EconomistMetadata
 

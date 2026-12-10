@@ -1,0 +1,21 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://github.com/CentreForDigitalHumanities/Textcavator/blob/develop/backend/addcorpus/schemas/media.schema.json",
+    "title": "Media attachment",
+    "description": "Format for media attachment metadata in documents",
+    "type": "object",
+    "properties": {
+        "path": {
+            "type": "string",
+            "description": "If the file is stored locally: relative path within the data directory of the corpus. Absolute paths (starting with '/') are invalid. Either 'path' or 'url' must be specified (not both)."
+        },
+        "url": {
+            "type": "string",
+            "description": "If the file is hosted remotely: URL of the file. Either'path' or 'url' must be specified (not both)."
+        },
+        "type": {
+            "type": "string",
+            "description": "MIME type of the file; overrides the default 'scan_image_type' for the corpus. Required if the corpus has no 'scan_image_type' defined."
+        }
+    }
+}
