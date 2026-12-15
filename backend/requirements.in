@@ -1,4 +1,4 @@
-Django>=5.2.16,<6
+Django>=5.2.20,<6
 djangorestframework
 dj-rest-auth[with_social]
 django-livereload-server
