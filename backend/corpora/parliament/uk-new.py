@@ -14,7 +14,8 @@ from textcavator_readers.extract import Constant, XML, Metadata, Cache, Combined
 
 from addcorpus.python_corpora.corpus import XMLCorpusDefinition, FieldDefinition
 from addcorpus.python_corpora.filters import MultipleChoiceFilter
-from addcorpus.es_mappings import keyword_mapping, text_mapping, date_mapping, main_content_mapping
+from corpora.parliament.uk_old import transform_date_to_year
+from addcorpus.es_mappings import keyword_mapping
 from corpora.parliament.parliament import Parliament
 import corpora.parliament.utils.field_defaults as field_defaults
 from corpora.utils.constants import document_context
@@ -98,10 +99,10 @@ def lookup_person_attribute(lookup_tuple):
     else:
         return None
 
-def lookup_person_atttribute_date(lookup_tuple):
+def lookup_person_attribute_year(lookup_tuple):
     date_string = lookup_person_attribute(lookup_tuple)
     if date_string:
-        return date_string[:10]
+        return transform_date_to_year(date_string[:10])
     else:
         return None
 
@@ -114,20 +115,32 @@ def find_current_positions(metadata_dict, date):
                 try:
                     date_range = (datetime.strptime(position['startTime'][:10], "%Y-%m-%d"),
                                 datetime.strptime(position['endTime'][:10], "%Y-%m-%d"))
-                except ValueError:
+                except (ValueError, TypeError):
                     continue #disregard missing dates
                 if date_range[0] < datetime.strptime(date, "%Y-%m-%d") < date_range[1]:
                     current_position_list.append(position)
             elif 'startTime' in position:
-                current_position_list.append(position)
+                try:
+                    if datetime.strptime(position['startTime'][:10], "%Y-%m-%d") < datetime.strptime(date, "%Y-%m-%d"):
+                        current_position_list.append(position)
+                except (ValueError, TypeError):
+                    continue
         current_positions[person] = current_position_list
     return current_positions
 
 
+def check_for_gold(positions):
+    for position in positions:
+        if 'gold' in position:
+            return position
+
 def lookup_current_ministerial_position(lookup_tuple):
     positions_dict, id, name = lookup_tuple
     id = id.split('/')[-1] if id else None
-    if id in  positions_dict:
+    if id in positions_dict:
+        gold = check_for_gold(positions_dict[id])
+        if gold:
+            return gold['positionLabel']
         for position in positions_dict[id]:
             if position['minister']:
                 return position['positionLabel']
@@ -146,6 +159,8 @@ def lookup_current_parliamentary_position(lookup_tuple):
     current_positions = get_current_positions(positions_dict, id)
     for position in current_positions:
         if position['member_parliament']:
+            if re.match(r"member of the \d+.. Parliament of the United Kingdom", position['positionLabel']):
+                    return 'member of the House of Commons'
             return position['positionLabel']
     return None
 
@@ -180,7 +195,7 @@ class ParliamentUKNew(Parliament, XMLCorpusDefinition):
 
     def sources(self, start: datetime, end: datetime):
         metadata = {}
-        with open(os.path.join(self.data_directory, 'merged_metadata_twfy_keys.json'), 'r', encoding='utf-8') as file:
+        with open(os.path.join(self.data_directory, 'cleaned_metadata_twfy_keys_w_edu.json'), 'r', encoding='utf-8') as file:
              all_person_metadata = json.load(file)
 
         for directory in [dir for dir in Path(self.data_directory).iterdir() if dir.is_dir()]:
@@ -258,46 +273,34 @@ class ParliamentUKNew(Parliament, XMLCorpusDefinition):
         option_count=10
     )
 
-    speaker_birthdate = FieldDefinition(
-        name = 'speaker_birthdate',
-        display_name = 'Speaker birth date',
-        description= 'Date at which the speaker was born',
-        es_mapping=date_mapping(),
-    )
-    speaker_birthdate.extractor = Combined(
+    speaker_birth_year = field_defaults.speaker_birth_year()
+    speaker_birth_year.extractor = Combined(
         Metadata('speaker_metadata'),
         XML(attribute='person_id'),
         XML(attribute='speakername'),
         Constant('birthdate'),
-        transform=lookup_person_atttribute_date
+        transform=lookup_person_attribute_year
     )
 
-    speaker_deathdate = FieldDefinition(
-        name = 'speaker_deathdate',
-        display_name = 'Speaker death date',
-        description= 'Date at which the speaker was born',
-        es_mapping=date_mapping(),
-    )
-    speaker_deathdate.extractor = Combined(
+    speaker_death_year = field_defaults.speaker_death_year()
+    speaker_death_year.extractor = Combined(
         Metadata('speaker_metadata'),
         XML(attribute='person_id'),
         XML(attribute='speakername'),
         Constant('deathdate'),
-        transform=lookup_person_atttribute_date
+        transform=lookup_person_attribute_year
     )
-
-    speaker_birthplace = FieldDefinition(
-        name = 'speaker_birthplace',
-        display_name = 'Speaker birthplace',
-        description= 'Place where the speaker was born',
-        es_mapping=keyword_mapping(),
-    )
-    speaker_birthplace.extractor = Combined(
+    
+    speaker_birth_country = field_defaults.speaker_birth_country()
+    speaker_birth_country.extractor = Combined(
         Metadata('speaker_metadata'),
         XML(attribute='person_id'),
         XML(attribute='speakername'),
-        Constant('birthPlaceLabel'),
+        Constant('birthCountry'),
         transform=lookup_person_attribute
+    )
+    speaker_birth_country.search_filter = MultipleChoiceFilter(
+        description="Search only in speeches from speakers from a specific country"
     )
 
     speaker_wikidata = field_defaults.speaker_wikidata()
@@ -353,6 +356,23 @@ class ParliamentUKNew(Parliament, XMLCorpusDefinition):
         attribute='type'
     )
 
+
+    speaker_education = FieldDefinition(
+        name = "speaker_education",
+        display_name = "Speaker Education",
+        description = "Institutions at which the speaker has studied",
+        es_mapping = keyword_mapping(),
+        extractor=Combined(
+            Metadata('speaker_metadata'),
+            XML(attribute='person_id'),
+            XML(attribute='speakername'),
+            Constant('education'),
+            transform=lookup_person_attribute
+        )
+    )
+    speaker_education.search_filter = MultipleChoiceFilter(option_count=1000)
+
+
     def __init__(self):
         self.fields = [
             self.country, self.date,
@@ -362,8 +382,9 @@ class ParliamentUKNew(Parliament, XMLCorpusDefinition):
             self.speech, self.speech_id,
             self.speech_type,
             self.speaker, self.speaker_id,
-            self.speaker_gender, self.speaker_birthdate,
-            self.speaker_deathdate, self.speaker_birthplace,
+            self.speaker_gender, self.speaker_birth_year,
+            self.speaker_death_year, self.speaker_birth_country,
             self.speaker_wikidata, self.ministerial_role,
-            self.parliamentary_role, self.party
+            self.parliamentary_role, self.party,
+            self.speaker_education
         ]
