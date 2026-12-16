@@ -12,7 +12,7 @@ here = os.path.abspath(os.path.dirname(__file__))
 @pytest.fixture()
 def parliament_corpora_settings(settings):
     settings.CORPORA = {
-        'parliament-uk-old': 'corpora.parliament.uk_old.ParliamentUKOld',
+        'parliament-uk': 'corpora.parliament.uk_old.ParliamentUKOld',
         'parliament-netherlands': 'corpora.parliament.netherlands.ParliamentNetherlands',
         'parliament-canada': 'corpora.parliament.canada.ParliamentCanada',
         'parliament-germany-new': 'corpora.parliament.germany-new.ParliamentGermanyNew',
@@ -357,10 +357,9 @@ M. Georges Perin. Messieurs, je viens, au nom d'un certain nombre de mes amis et
                 "speaker_gender": "male",
                 "speaker_birth_year": "1822",
                 "speaker_death_year": "1912",
-                "speaker_birthplace": "Edinburgh",
+                "speaker_birth_country": "United Kingdom",
                 "speaker_wikidata": "http://www.wikidata.org/entity/Q7526079",
-                "role": "member of the 20th Parliament of the United Kingdom",
-                "party": "Liberal Party"
+                "role": "member of the House of Commons",
             },
             {
                 "country": "United Kingdom",
@@ -375,7 +374,7 @@ M. Georges Perin. Messieurs, je viens, au nom d'un certain nombre de mes amis et
                 "speaker_birth_year": "1823",
                 "speaker_death_year": "1914",
                 "speaker_wikidata": "http://www.wikidata.org/entity/Q5613675",
-                "role": "member of the 20th Parliament of the United Kingdom",
+                "role": "member of the House of Commons",
                 "party": "Conservative Party"
             },
             {
@@ -391,7 +390,7 @@ M. Georges Perin. Messieurs, je viens, au nom d'un certain nombre de mes amis et
                 "speaker_birth_year": "1834",
                 "speaker_death_year": "1921",
                 "speaker_wikidata": "http://www.wikidata.org/entity/Q6679229",
-                "role": "member of the 20th Parliament of the United Kingdom",
+                "role": "member of the House of Commons",
                 "party": "Conservative Party"
             },
             {
@@ -409,9 +408,9 @@ M. Georges Perin. Messieurs, je viens, au nom d'un certain nombre de mes amis et
                 "speaker_id": "uk.org.publicwhip/person/25320",
                 "speaker_gender": "male",
                 "speaker_birth_year": "1983",
-                "speaker_birthplace": "London Borough of Tower Hamlets",
+                "speaker_birth_country": "United Kingdom",
                 "speaker_wikidata": "http://www.wikidata.org/entity/Q7983764",
-                "role": "member of the 58th Parliament of the United Kingdom",
+                "role": "member of the House of Commons",
                 "party": "Labour Party"
             }
         ],
