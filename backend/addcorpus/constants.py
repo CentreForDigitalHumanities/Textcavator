@@ -29,6 +29,7 @@ class MappingType(Enum):
     FLOAT = 'float'
     BOOLEAN = 'boolean'
     GEO_POINT = 'geo_point'
+    OBJECT = 'object'
 
 
 class VisualizationType(Enum):

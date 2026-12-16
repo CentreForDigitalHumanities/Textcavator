@@ -25,6 +25,7 @@ export class Corpus {
         public minYear: number,
         public maxYear: number,
         public scanImageType: string,
+        public legacyMediaAPI: boolean,
         public allowImageDownload: boolean,
         public wordModelsPresent: boolean,
         public languages: string[],
@@ -52,7 +53,7 @@ export interface DocumentContext {
 
 export type FieldDisplayType =
     'text_content' | 'keyword' | 'integer' | 'text' | 'date' | 'date_range' | 'boolean'
-    | 'url' | 'geo_point' |  'float';
+    | 'url' | 'geo_point' |  'float' | 'media';
 
 
 export interface APICorpus {
@@ -67,6 +68,7 @@ export interface APICorpus {
     min_year: number;
     max_year: number;
     scan_image_type: string;
+    legacy_media_api: boolean;
     title: string;
     word_models_present: boolean;
     default_sort: {
@@ -130,7 +132,7 @@ export class CorpusField {
     downloadable: boolean;
     name: string;
     filterOptions: FieldFilterOptions;
-    mappingType: 'text' | 'keyword' | 'boolean' | 'date' | 'integer' | 'geo_point';
+    mappingType: 'text' | 'keyword' | 'boolean' | 'date' | 'integer' | 'geo_point' | 'object';
     language: string | undefined;
     normalizeWhitespace?: boolean;
 

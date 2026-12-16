@@ -21,6 +21,7 @@ describe('DocumentViewComponent', () => {
         component = fixture.componentInstance;
         component.corpus = corpusFactory();
         component.corpus.scanImageType = 'image/png';
+        component.corpus.legacyMediaAPI = true;
         component.document = makeDocument();
         fixture.detectChanges();
     });

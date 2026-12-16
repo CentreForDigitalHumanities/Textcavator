@@ -26,6 +26,7 @@ import { HighlightSnippetPipe } from './pipes/highlight-snippet.pipe';
 import { HighlightedContentComponent } from './content/highlighted-content/highlighted-content.component';
 import { DatePipe } from '@angular/common';
 import { AnnotatedContentComponent } from './content/annotated-content/annotated-content.component';
+import { MediaFieldComponent } from './media-field/media-field.component';
 
 @NgModule({
     declarations: [
@@ -49,6 +50,7 @@ import { AnnotatedContentComponent } from './content/annotated-content/annotated
         HighlightedContentComponent,
         AnnotatedContentComponent,
         HighlightSnippetPipe,
+        MediaFieldComponent,
     ],
     imports: [
         DialogModule,

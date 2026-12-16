@@ -38,7 +38,7 @@
             View
         </button>
     </div>
-    @if (document.fieldValues.image_path) {
+    @if (document.corpus.legacyMediaAPI) {
         <div class="col-md-auto">
             <button class="btn btn-body" (click)="goToScan(page, document, $event)" aria-label="view scan">
                 <span aria-hidden="true"><fa-icon [icon]="documentIcons.scanAlt"></fa-icon></span>

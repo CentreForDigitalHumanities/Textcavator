@@ -176,10 +176,18 @@ class CorpusDefinition(Reader):
     in the same directory as the corpus definition file.
     '''
 
-    '''
-    MIME type of scanned documents (images)
-    '''
     scan_image_type = None
+    '''
+    Default MIME type of media attachments for documents.
+
+    If the legacy API is used, this will be the only MIME type supported.
+    '''
+
+    legacy_media_api = False
+    '''
+    Whether the corpus requires the legacy media API. If `True`, the
+    `api/request_media` and `api/get_media` endpoints will be active for the corpus.
+    '''
 
     '''
     path where word models are stored

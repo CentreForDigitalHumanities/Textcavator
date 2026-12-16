@@ -97,6 +97,7 @@ class CorpusConfigurationSerializer(serializers.ModelSerializer):
             'min_year',
             'max_year',
             'scan_image_type',
+            'legacy_media_api',
             'title',
             'word_models_present',
             'default_sort',

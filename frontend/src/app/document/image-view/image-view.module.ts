@@ -18,6 +18,8 @@ import { PdfViewerModule } from 'ng2-pdf-viewer';
     ],
     exports: [
         ImageViewComponent,
+        ScanImageComponent,
+        ScanPdfComponent,
     ],
     imports: [
         SharedModule,

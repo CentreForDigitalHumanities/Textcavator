@@ -242,6 +242,10 @@ class CorpusConfiguration(models.Model):
         validators=[validate_mimetype],
         help_text='MIME type of scan images',
     )
+    legacy_media_api = models.BooleanField(
+        default=False,
+        help_text='whether the legacy media API is enabled for the corpus',
+    )
     title = models.CharField(
         max_length=MAX_LENGTH_TITLE,
         help_text='title of the corpus in the interface',
@@ -319,6 +323,7 @@ class FieldDisplayTypes(models.TextChoices):
     BOOLEAN = (MappingType.BOOLEAN.value, 'boolean')
     GEO_POINT = (MappingType.GEO_POINT.value, 'geo_point')
     URL = ('url', 'url')
+    MEDIA = ('media', 'media')
 
 
 FIELD_VISUALIZATIONS = [

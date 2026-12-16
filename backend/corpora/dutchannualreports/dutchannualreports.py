@@ -28,6 +28,7 @@ class DutchAnnualReports(XMLCorpusDefinition):
     es_index = 'dutchannualreports'
     image = 'dutchannualreports.jpg'
     scan_image_type = 'application/pdf'
+    legacy_media_api = True
     description_page = 'dutchannualreports.md'
     allow_image_download = True
 

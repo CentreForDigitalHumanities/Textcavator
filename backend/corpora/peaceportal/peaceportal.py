@@ -32,6 +32,7 @@ class PeacePortal(ParentCorpusDefinition):
     es_index = getattr(settings, 'PEACEPORTAL_ALIAS', 'peaceportal')
     es_alias = getattr(settings, 'PEACEPORTAL_ALIAS', 'peaceportal')
     scan_image_type = 'image/png'
+    legacy_media_api = True
     # fields below are required by code but not actually used
     min_date = datetime.datetime(year=1, month=1, day=1)
     category = 'inscription'

@@ -34,6 +34,7 @@ class Ecco(XMLCorpusDefinition):
     es_index = 'ecco'
     image = 'ecco.jpg'
     scan_image_type = 'application/pdf'
+    legacy_media_api = True
     es_settings = None
     languages = ['en', 'fr', 'la', 'grc', 'de',  'it', 'cy', 'ga', 'gd']
     category = 'book'

@@ -138,6 +138,13 @@ export class ApiService {
             .toPromise();
     }
 
+    public mediaPath(corpusName: string, documentID: string, fieldName: string, index: number) {
+        return joinURLPath(
+            this.apiUrl,
+            `media_field/${corpusName}/${documentID}/${fieldName}/${index}/`,
+        );
+    }
+
     public downloadPdf(data: {
         corpus_index: string;
         filepath: string;

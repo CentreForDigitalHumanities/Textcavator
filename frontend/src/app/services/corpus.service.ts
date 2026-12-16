@@ -91,6 +91,7 @@ export class CorpusService {
             data.min_year,
             data.max_year,
             data.scan_image_type,
+            data.legacy_media_api,
             data.allow_image_download,
             data.word_models_present,
             data.languages,

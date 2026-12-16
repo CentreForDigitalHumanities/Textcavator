@@ -1,6 +1,4 @@
-import { Component, Input, HostListener, OnChanges, SimpleChanges } from '@angular/core';
-
-import { ApiService } from '@services';
+import { Component, input, Input, OnChanges, SimpleChanges } from '@angular/core';
 
 
 @Component({
@@ -13,10 +11,9 @@ export class ScanPdfComponent implements OnChanges {
     @Input() public imagePaths: string[];
     @Input() public zoomFactor: number;
     @Input() public showPage: number;
+    showAll = input<boolean>(false);
 
-    public pdfSrc: ArrayBuffer;
-
-    public pdfFile: any;
+    public pdfSrc: string;
 
     public pdfNotFound = false;
 
@@ -24,27 +21,16 @@ export class ScanPdfComponent implements OnChanges {
     public page: number;
 
     public isLoaded = false;
+    errorMessage: string;
 
-    constructor(private apiService: ApiService) {
-    }
+    constructor() { }
 
     ngOnChanges(changes: SimpleChanges) {
         this.page = this.showPage + 1;
         if (changes.imagePaths) {
-            this.path = new URL(this.imagePaths[0], window.location.href);
-            this.apiService
-                .getMedia({ args: this.path.search })
-                .then((response) => {
-                    this.pdfNotFound = false;
-                    this.formatPdfResponse(response);
-                    this.afterLoadComplete();
-                })
-                .catch(() => (this.pdfNotFound = true));
+            const url = this.imagePaths[0];
+            this.pdfSrc = url;
         }
-    }
-
-    formatPdfResponse(pdfData) {
-        this.pdfSrc = pdfData.body;
     }
 
     /**
@@ -56,19 +42,7 @@ export class ScanPdfComponent implements OnChanges {
     }
 
     onError(error: any) {
-        console.log(error);
+        console.error(error);
+        this.pdfNotFound = true;
     }
-
-    // code to implement scrolling with the mouse wheel
-    // this is not currently feasible (container blocks scrolling interaction)
-    // leaving in in case we want to implement this later
-    // @HostListener('mousewheel', ['$event']) onMousewheel(event) {
-    //     if(event.wheelDelta>0){
-    //        this.zoomIn();
-    //     }
-    //     if(event.wheelDelta<0){
-    //         this.zoomOut();
-    //     }
-    // }
-
 }

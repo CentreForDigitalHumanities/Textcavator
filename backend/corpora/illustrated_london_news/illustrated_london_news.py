@@ -18,6 +18,7 @@ class IllustratedLondonNews(GaleCorpus):
     category = 'periodical'
 
     scan_image_type = 'image/jpeg'
+    legacy_media_api = True
 
     @property
     def metafile(self):
