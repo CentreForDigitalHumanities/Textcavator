@@ -87,6 +87,10 @@ table.spreadsheet {
     }
 }
 
+.dropdown .dropdown-item.active .form-text {
+    color: var(--dropdown-link-active-color);
+}
+
 .corpus-image-container {
     aspect-ratio: 4/3;
 
@@ -154,20 +158,6 @@ a, button, .form-control, .form-select {
         border-start-start-radius: 0;
         border-end-start-radius: 0;
     }
-}
-
-.p-steps-item.p-disabled {
-    --p-text-muted-color: var(--bs-secondary-color);
-
-    .p-steps-item-number, .p-steps-item-label {
-        color: var(--bs-secondary-color) !important;
-    }
-}
-
-:root {
-    --p-steps-item-number-active-background: var(--bs-primary-text-emphasis) !important;
-    --p-steps-item-number-active-border-color: var(--bs-primary-text-emphasis) !important;
-    --p-steps-item-label-active-color: var(--bs-primary-text-emphasis) !important;
 }
 
 
