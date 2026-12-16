@@ -22,6 +22,14 @@ export class MultipleChoiceFilterComponent extends BaseFilterComponent<MultipleC
         super();
     }
 
+    toggleOption(value) {
+        if (this.data.includes(value)) {
+            this.update(this.data.filter(item => item !== value));
+        } else {
+            this.update(this.data.concat([value]));
+        }
+    }
+
     onFilterSet(): void {
         this.getOptions();
     }

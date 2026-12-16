@@ -1,19 +1,51 @@
-<div class="mc">
-    <p-multiSelect 
+<div ngbDropdown autoClose="outside">
+    <button ngbDropdownToggle type="button" class="btn btn-body toggle-button"
+        [id]="filter.corpusField.name"
+        [disabled]="!options.length"
+        aria-labelledby="legend-filter-{{filter.displayName | slugify}}">
+        <span class="toggle-button-text">
+            @if (data.length) {
+                @for (item of data; track item; let last = $last) {
+                    {{item}}@if (!last) {,}
+                }
+            } @else {
+                Choose
+            }
+        </span>
+    </button>
+    <div ngbDropdownMenu class="w-100 items-scroll">
+        @if (options.length > 6) {
+            <div ngbDropdownItem class="px-2">
+                <input type="text" class="form-control">
+            </div>
+            <hr class="dropdown-divider">
+        }
+        @for (item of options; track item.value) {
+            @let selected = data.includes(item.value);
+            <button ngbDropdownItem (click)="toggleOption(item.value)"
+                [class.active]="selected"
+                [attr.aria-pressed]="selected">
+                <div class="d-flex align-items-center">
+                    <div class="select-label">
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input"
+                                [checked]="selected" [style.cursor]="'inherit'">
+                            {{item.label}}
+                        </div>
+                    </div>
+                    <div class="select-count">{{item.doc_count}}</div>
+                </div>
+            </button>
+        }
+    </div>
+</div>
 
-        [id]="filter.corpusField.name" 
-        [disabled]="!options.length" 
-        [filter]="options.length>=6" 
-        [options]="options" 
+<!-- <div class="mc">
+    <p-multiSelect
+
         [virtualScroll]="true"
         [virtualScrollItemSize]="60"
         [maxSelectedLabels]=1
-        placeholder="Choose" 
-        [ngModel]="data" 
-        (onChange)="update($event.value)" ariaLabelledBy="legend-filter-{{filter.displayName | slugify}}" fluid>
-        <ng-template let-item pTemplate="item">
-            <div class="select-label">{{item.label}}</div>
-            <div class="select-count">{{item.doc_count}}</div>
-        </ng-template>
+>
     </p-multiSelect>
-</div>
+</div> -->

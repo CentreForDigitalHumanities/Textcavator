@@ -1,8 +1,15 @@
-::ng-deep .p-multiselect-panel {
-    max-width: 300px;
-    width: 300px;
+.toggle-button {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: center;
 }
 
+.toggle-button-text {
+    flex-grow: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
 
 .select-count {
     width: 50px;
@@ -18,6 +25,12 @@
     flex-grow: 2;
 }
 
-::ng-deep .p-multiselect-option {
-    height: auto !important;
+.items-scroll {
+    max-height: 400px;
+    overflow-y: scroll;
+}
+
+.dropdown-item.active {
+    background-color: var(--bs-secondary-bg) !important;
+    color: var(--bs-emphasis-color) !important;
 }
