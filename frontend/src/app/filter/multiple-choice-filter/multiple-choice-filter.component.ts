@@ -7,6 +7,7 @@ import { SearchService } from '@services';
 import { MultipleChoiceFilter, MultipleChoiceFilterOptions } from '@models';
 import { BaseFilterComponent } from '../base-filter.component';
 import { MultiSelectLazyLoadEvent } from 'primeng/multiselect';
+import { actionIcons } from '@app/shared/icons';
 
 type MenuOption = { label: string; value: string; doc_count: number };
 
@@ -20,21 +21,65 @@ export class MultipleChoiceFilterComponent extends BaseFilterComponent<MultipleC
     options: MenuOption[] = [];
     allOptionsCalled: boolean = false;
     query = model<string>('');
+    actionIcons = actionIcons;
 
     constructor(private searchService: SearchService) {
         super();
     }
 
-    toggleOption(value) {
-        if (this.data.includes(value)) {
-            this.update(this.data.filter(item => item !== value));
+    get labelText(): string {
+        if (this.data.length) {
+            return this.data.map(value => this.options.find(item => item.value = value)?.label || value).join(', ');
         } else {
-            this.update(this.data.concat([value]));
+            return 'Choose';
         }
     }
 
+    toggleOption(value) {
+        if (this.data.includes(value)) {
+            this.removeOption(value);
+        } else {
+            this.addOption(value);
+        }
+    }
+
+    totalState(options: MenuOption[], query: string): boolean | null {
+        const filtered = this.filterOptions(this.options, this.query());
+        const isChecked = option => this.data.includes(option.value);
+        if (_.every(filtered, isChecked)) {
+            return true;
+        } else if (_.some(filtered, isChecked)) {
+            return null;
+        }
+        return false;
+    }
+
+    toggleAll() {
+        // const options = this.filterOptions(this.options, this.query());
+        // if (_.every(options, option => this.data.includes(option.value))) {
+        //     for (let option of options) {
+        //         this.removeOption(option.value);
+        //     }
+        // } else {
+        //     for (let option of options) {
+        //         if (!this.data.includes(option.value)) {
+        //             this.addOption(option.value);
+        //         }
+        //     }
+        // }
+    }
+
+    private addOption(value) {
+        this.update(this.data.concat([value]));
+    }
+
+    private removeOption(value) {
+        this.update(this.data.filter(item => item !== value));
+    }
+
     filterOptions(options: MenuOption[], query: string) {
-        return options.filter(option => this.matchQuery(option, query));
+        const filtered = options.filter(option => this.matchQuery(option, query));
+        return filtered;
     }
 
     matchQuery(value: MenuOption, query: string): boolean {
