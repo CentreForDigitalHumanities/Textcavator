@@ -19,7 +19,7 @@
                     <strong> With support from </strong>
                 </p>
                 <div class="row">
-                    @for (logo of environment.logos; track logo) {
+                    @for (logo of environment.logos; track $index) {
                     <div class="col-md">
                         <a [href]="logo.url" target="_blank">
                             <img [src]="logo.path" [alt]="logo.alt" [width]="logo.width">

@@ -1,6 +1,6 @@
 @if (page && document) {
 <table class="table table-borderless">
-    @for (field of page.fields; track field) {
+    @for (field of page.fields; track field.name) {
     <colgroup>
         <col style="width: 20%;" />
         <col style="width: 80%;" />
