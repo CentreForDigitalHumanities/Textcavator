@@ -51,9 +51,9 @@ export class MultipleChoiceFilterComponent extends BaseFilterComponent<MultipleC
 
     toggleOption(value) {
         if (this.data.includes(value)) {
-            this.removeOption(value);
+            this.removeOptions([value]);
         } else {
-            this.addOption(value);
+            this.addOptions([value]);
         }
     }
 
@@ -72,26 +72,24 @@ export class MultipleChoiceFilterComponent extends BaseFilterComponent<MultipleC
     }
 
     toggleAll() {
-        // const options = this.filterOptions(this.options, this.query());
-        // if (_.every(options, option => this.data.includes(option.value))) {
-        //     for (let option of options) {
-        //         this.removeOption(option.value);
-        //     }
-        // } else {
-        //     for (let option of options) {
-        //         if (!this.data.includes(option.value)) {
-        //             this.addOption(option.value);
-        //         }
-        //     }
-        // }
+        const values = this.filteredOptions().map(option => option.value);
+        const state = this.allChecked();
+        if (state === true) {
+            this.removeOptions(values);
+        } else if (state === false) {
+            this.addOptions(values);
+        } else {
+            const toAdd = values.filter(value => !this.data.includes(value));
+            this.addOptions(toAdd);
+        }
     }
 
-    private addOption(value) {
-        this.update(this.data.concat([value]));
+    private addOptions(values) {
+        this.update(this.data.concat(values));
     }
 
-    private removeOption(value) {
-        this.update(this.data.filter(item => item !== value));
+    private removeOptions(values) {
+        this.update(this.data.filter(item => !values.includes(item)));
     }
 
     private filterOptions(options: MenuOption[], query: string) {
