@@ -1,4 +1,4 @@
-import { Component, model } from '@angular/core';
+import { Component, computed, model, signal } from '@angular/core';
 
 import * as _ from 'lodash';
 
@@ -18,10 +18,14 @@ type MenuOption = { label: string; value: string; doc_count: number };
     standalone: false
 })
 export class MultipleChoiceFilterComponent extends BaseFilterComponent<MultipleChoiceFilter> {
-    options: MenuOption[] = [];
+    options = signal<MenuOption[]>([]);
     allOptionsCalled: boolean = false;
     query = model<string>('');
     actionIcons = actionIcons;
+
+    filteredOptions = computed(() => this.filterOptions(this.options(), this.query()));
+    allChecked = computed(() => this.totalState(this.filteredOptions()))
+
 
     constructor(private searchService: SearchService) {
         super();
@@ -29,7 +33,7 @@ export class MultipleChoiceFilterComponent extends BaseFilterComponent<MultipleC
 
     get labelText(): string {
         if (this.data.length) {
-            return this.data.map(value => this.options.find(item => item.value = value)?.label || value).join(', ');
+            return this.data.map(value => this.options().find(item => item.value = value)?.label || value).join(', ');
         } else {
             return 'Choose';
         }
@@ -43,12 +47,15 @@ export class MultipleChoiceFilterComponent extends BaseFilterComponent<MultipleC
         }
     }
 
-    totalState(options: MenuOption[], query: string): boolean | null {
-        const filtered = this.filterOptions(this.options, this.query());
+    totalState(options: MenuOption[]): boolean | null {;
         const isChecked = option => this.data.includes(option.value);
-        if (_.every(filtered, isChecked)) {
+        if (!options.length) {
+            return false
+        }
+        if (_.every(options, isChecked)) {
             return true;
-        } else if (_.some(filtered, isChecked)) {
+        }
+        if (_.some(options, isChecked)) {
             return null;
         }
         return false;
@@ -77,12 +84,12 @@ export class MultipleChoiceFilterComponent extends BaseFilterComponent<MultipleC
         this.update(this.data.filter(item => item !== value));
     }
 
-    filterOptions(options: MenuOption[], query: string) {
+    private filterOptions(options: MenuOption[], query: string) {
         const filtered = options.filter(option => this.matchQuery(option, query));
         return filtered;
     }
 
-    matchQuery(value: MenuOption, query: string): boolean {
+    private matchQuery(value: MenuOption, query: string): boolean {
         if (!query.length) {
             return true;
         }
@@ -102,7 +109,7 @@ export class MultipleChoiceFilterComponent extends BaseFilterComponent<MultipleC
     }
 
     /** Gets all the filter options from ES, only if there are more than 10 options for that filter */
-    getAllOptionsFromES(event:MultiSelectLazyLoadEvent) {
+    getAllOptionsFromES() {
         const optionCount = (this.filter.corpusField.filterOptions as MultipleChoiceFilterOptions).option_count;
         if (optionCount > 10) {
             this.getOptions(true);
@@ -123,10 +130,12 @@ export class MultipleChoiceFilterComponent extends BaseFilterComponent<MultipleC
             });
             this.searchService.aggregateSearch(
                 queryModel.corpus, queryModel, aggregator
-            ).then(result =>
-                this.options = _.sortBy(result.map(parseOption), option => option.label)
+            ).then(result => {
+                console.log(_.sortBy(result.map(parseOption), option => option.label));
+                // this.options = _.sortBy(result.map(parseOption), option => option.label)
+            }
             ).catch(() =>
-                this.options = []
+                this.options.set([])
             );
         }
     }

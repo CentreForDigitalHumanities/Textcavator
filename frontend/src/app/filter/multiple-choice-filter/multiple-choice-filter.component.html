@@ -9,7 +9,7 @@
     </button>
     <div ngbDropdownMenu class="items-scroll">
         <div class="hstack gap-2 ms-3 me-2">
-            @let total = totalState(options, query());
+            @let total = allChecked();
             <input type="checkbox" class="form-check-input"
                 [checked]="!!total"
                 [indeterminate]="total == null"
@@ -26,7 +26,7 @@
             }
         </div>
         <hr class="dropdown-divider">
-        @for (item of filterOptions(options, query()); track item.value) {
+        @for (item of filteredOptions(); track item.value) {
             @let selected = data.includes(item.value);
             <button ngbDropdownItem (click)="toggleOption(item.value)"
                 [class.active]="selected"
