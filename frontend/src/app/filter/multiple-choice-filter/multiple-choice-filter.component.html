@@ -1,7 +1,7 @@
-<div ngbDropdown autoClose="outside">
+<div ngbDropdown autoClose="outside" (openChange)="onOpenChange($event)">
     <button ngbDropdownToggle type="button" class="btn btn-body toggle-button"
         [id]="filter.corpusField.name"
-        [disabled]="!options.length"
+        [disabled]="!options().length"
         aria-labelledby="legend-filter-{{filter.displayName | slugify}}">
         <span class="toggle-button-text">
             {{labelText}}
@@ -36,7 +36,7 @@
                         <div class="form-check">
                             <input type="checkbox" class="form-check-input"
                                 [checked]="selected" [style.cursor]="'inherit'">
-                            {{item.label}} [{{item.value}}]
+                            {{item.label}}
                         </div>
                     </div>
                     <div class="select-count">{{item.doc_count}}</div>

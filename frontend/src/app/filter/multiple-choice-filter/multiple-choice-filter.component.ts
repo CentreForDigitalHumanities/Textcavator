@@ -23,9 +23,15 @@ export class MultipleChoiceFilterComponent extends BaseFilterComponent<MultipleC
     query = model<string>('');
     actionIcons = actionIcons;
 
+    isOpened = signal<boolean>(false);
     filteredOptions = computed(() => this.filterOptions(this.options(), this.query()));
-    allChecked = computed(() => this.totalState(this.filteredOptions()))
+    allChecked = computed(() => this.totalState(this.filteredOptions()));
 
+    private fetchLimit = computed(() => {
+        const optionCount = (this.filter.corpusField.filterOptions as MultipleChoiceFilterOptions).option_count || 10;
+        const limit = this.isOpened() ? 10 : Infinity;
+        return Math.min(limit, optionCount);
+    });
 
     constructor(private searchService: SearchService) {
         super();
@@ -37,6 +43,10 @@ export class MultipleChoiceFilterComponent extends BaseFilterComponent<MultipleC
         } else {
             return 'Choose';
         }
+    }
+
+    onOpenChange(opened: boolean) {
+        this.isOpened.update(value => value || opened);
     }
 
     toggleOption(value) {
@@ -102,25 +112,13 @@ export class MultipleChoiceFilterComponent extends BaseFilterComponent<MultipleC
     }
 
     onQueryModelUpdate(): void {
-        if( this.allOptionsCalled ) {
-            this.getOptions(true);
-        }
-        this.getOptions(false);
+        this.getOptions();
     }
 
-    /** Gets all the filter options from ES, only if there are more than 10 options for that filter */
-    getAllOptionsFromES() {
-        const optionCount = (this.filter.corpusField.filterOptions as MultipleChoiceFilterOptions).option_count;
-        if (optionCount > 10) {
-            this.getOptions(true);
-            this.allOptionsCalled = true;
-        }
-    }
 
-    private async getOptions(all: boolean = false): Promise<void> {
+    private async getOptions(): Promise<void> {
         if (this.filter && this.queryModel) {
-            // optionCount is set to the maximum when the filter panel is shown, but not when other filters change
-            const optionCount = all ? 10000 : (this.filter.corpusField.filterOptions as MultipleChoiceFilterOptions).option_count;
+            const optionCount = this.fetchLimit();
             const aggregator = new TermsAggregator(this.filter.corpusField, optionCount);
             const queryModel = this.queryModel.clone();
             queryModel.filterForField(this.filter.corpusField).deactivate();
@@ -131,8 +129,7 @@ export class MultipleChoiceFilterComponent extends BaseFilterComponent<MultipleC
             this.searchService.aggregateSearch(
                 queryModel.corpus, queryModel, aggregator
             ).then(result => {
-                console.log(_.sortBy(result.map(parseOption), option => option.label));
-                // this.options = _.sortBy(result.map(parseOption), option => option.label)
+                this.options.set(_.sortBy(result.map(parseOption), option => option.label));
             }
             ).catch(() =>
                 this.options.set([])
