@@ -7,6 +7,7 @@ import { SearchService } from '@services';
 import { MultipleChoiceFilter, MultipleChoiceFilterOptions } from '@models';
 import { BaseFilterComponent } from '../base-filter.component';
 import { actionIcons } from '@app/shared/icons';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 type MenuOption = { label: string; value: string; doc_count: number };
 
@@ -38,7 +39,7 @@ export class MultipleChoiceFilterComponent extends BaseFilterComponent<MultipleC
 
     get labelText(): string {
         if (this.data.length) {
-            return this.data.map(value => this.options().find(item => item.value = value)?.label || value).join(', ');
+            return this.data.map(value => this.options().find(item => item.value == value)?.label || value).join(', ');
         } else {
             return 'Choose';
         }
@@ -105,11 +106,11 @@ export class MultipleChoiceFilterComponent extends BaseFilterComponent<MultipleC
     }
 
     onFilterSet(): void {
-        this.getOptions();
+        this.getOptions().then(value => this.options.set(value));
     }
 
     onQueryModelUpdate(): void {
-        this.getOptions();
+        this.getOptions().then(value => this.options.set(value));
     }
 
     formatOptions(results: TermsResult[]): MenuOption[] {
@@ -122,24 +123,20 @@ export class MultipleChoiceFilterComponent extends BaseFilterComponent<MultipleC
         });
     }
 
-    private async getOptions(): Promise<void> {
+    private async getOptions(): Promise<MenuOption[]> {
         if (this.filter && this.queryModel) {
             const optionCount = this.fetchLimit();
             const aggregator = new TermsAggregator(this.filter.corpusField, optionCount);
             const queryModel = this.queryModel.clone();
             queryModel.filterForField(this.filter.corpusField).deactivate();
 
-            this.searchService.aggregateSearch(
+            return this.searchService.aggregateSearch(
                 queryModel.corpus, queryModel, aggregator
-            ).then(result => {
-                const value = this.formatOptions(result);
-                this.options.set(value);
-            }
-            ).catch(() =>
-                this.options.set([])
-            );
+            ).then(result =>
+                this.formatOptions(result)
+            ).catch(() => []);
         } else {
-            this.options.set([]);
+            return Promise.resolve([]);
         }
     }
 }
