@@ -13,14 +13,14 @@
             }
         </span>
     </button>
-    <div ngbDropdownMenu class="w-100 items-scroll">
+    <div ngbDropdownMenu class="items-scroll">
         @if (options.length > 6) {
-            <div ngbDropdownItem class="px-2">
-                <input type="text" class="form-control">
-            </div>
+            <input ngbDropdownItem type="text" class="form-control mx-2 menu-search"
+                name="input-selection-search" aria-label="search through options"
+                [(ngModel)]="query">
             <hr class="dropdown-divider">
         }
-        @for (item of options; track item.value) {
+        @for (item of filterOptions(options, query()); track item.value) {
             @let selected = data.includes(item.value);
             <button ngbDropdownItem (click)="toggleOption(item.value)"
                 [class.active]="selected"
@@ -36,16 +36,10 @@
                     <div class="select-count">{{item.doc_count}}</div>
                 </div>
             </button>
+        } @empty {
+            <div ngbDropdownItem class="px-2">
+                <i>Nothing to display</i>
+            </div>
         }
     </div>
 </div>
-
-<!-- <div class="mc">
-    <p-multiSelect
-
-        [virtualScroll]="true"
-        [virtualScrollItemSize]="60"
-        [maxSelectedLabels]=1
->
-    </p-multiSelect>
-</div> -->

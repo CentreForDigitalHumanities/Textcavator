@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, model } from '@angular/core';
 
 import * as _ from 'lodash';
 
@@ -8,6 +8,8 @@ import { MultipleChoiceFilter, MultipleChoiceFilterOptions } from '@models';
 import { BaseFilterComponent } from '../base-filter.component';
 import { MultiSelectLazyLoadEvent } from 'primeng/multiselect';
 
+type MenuOption = { label: string; value: string; doc_count: number };
+
 @Component({
     selector: 'ia-multiple-choice-filter',
     templateUrl: './multiple-choice-filter.component.html',
@@ -15,8 +17,9 @@ import { MultiSelectLazyLoadEvent } from 'primeng/multiselect';
     standalone: false
 })
 export class MultipleChoiceFilterComponent extends BaseFilterComponent<MultipleChoiceFilter> {
-    options: { label: string; value: string; doc_count: number }[] = [];
+    options: MenuOption[] = [];
     allOptionsCalled: boolean = false;
+    query = model<string>('');
 
     constructor(private searchService: SearchService) {
         super();
@@ -28,6 +31,18 @@ export class MultipleChoiceFilterComponent extends BaseFilterComponent<MultipleC
         } else {
             this.update(this.data.concat([value]));
         }
+    }
+
+    filterOptions(options: MenuOption[], query: string) {
+        return options.filter(option => this.matchQuery(option, query));
+    }
+
+    matchQuery(value: MenuOption, query: string): boolean {
+        if (!query.length) {
+            return true;
+        }
+        const valueAsString = `${value.value}`;
+        return valueAsString.toLowerCase().includes(query.toLocaleLowerCase())
     }
 
     onFilterSet(): void {
