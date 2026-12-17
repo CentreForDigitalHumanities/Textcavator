@@ -127,7 +127,9 @@ export class MultipleChoiceFilterComponent extends BaseFilterComponent<MultipleC
             this.searchService.aggregateSearch(
                 queryModel.corpus, queryModel, aggregator
             ).then(result => {
+                console.log(result);
                 this.options.set(_.sortBy(result.map(parseOption), option => option.label));
+                console.log(this.options());
             }
             ).catch(() =>
                 this.options.set([])
