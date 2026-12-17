@@ -24,7 +24,7 @@
             }
         </div>
     </div>
-  @for (filter of filters; track filter) {
+  @for (filter of filters; track filter.name) {
     @if (!filter['adHoc'] || filter.state$.value.active) {
       <div class="my-3">
         <ia-filter-box [filter]="filter" [queryModel]="queryModel"></ia-filter-box>

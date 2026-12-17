@@ -14,6 +14,7 @@ export interface FilterState<FilterData> {
  * Describes shared attributes and properties for filters.
  */
 export interface FilterInterface<FilterData = any> {
+    name: string;
     state$: BehaviorSubject<FilterState<FilterData>>;
     update: Observable<void>;
     displayName: string;
@@ -75,6 +76,9 @@ export abstract class BaseFilter<InitialParameters, FilterData>
      * distinguished in the store
      */
     private latestDataPush$: BehaviorSubject<FilterData>;
+
+    /** unique name */
+    abstract name: string;
 
     /** user-friendly name */
     abstract displayName: string;

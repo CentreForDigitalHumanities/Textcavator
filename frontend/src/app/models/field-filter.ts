@@ -17,6 +17,10 @@ abstract class AbstractFieldFilter<FilterData, EsFilterType extends EsFilter>
         super(store, corpusField.name, corpusField.filterOptions);
     }
 
+    get name() {
+        return this.corpusField.name;
+    }
+
     get filterType() {
         return this.corpusField.filterOptions?.name;
     }

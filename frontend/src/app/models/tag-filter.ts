@@ -8,6 +8,7 @@ export const TAG_FILTER = 'TagFilter';
 const SEPARATOR = ',';
 
 export class TagFilter extends BaseFilter<void, number[]> {
+    name = 'tags';
     displayName = 'Your tags';
     description = 'select tagged documents';
     filterType = TAG_FILTER;
