@@ -92,10 +92,14 @@ export type NGramRequestParameters = {
 export interface FreqTableHeader {
     key: string;
     label: string;
+    /** Formatting function for interface */
     format?: (value) => string;
+    /** Formatting function for CSV download */
     formatDownload?: (value) => string;
     isOptional?: boolean;
+    /** If true, this field is use to split columns in wide format */
     isMainFactor?: boolean;
+    /** If true, this field is used to merge rows in wide format */
     isSecondaryFactor?: boolean;
 }
 
