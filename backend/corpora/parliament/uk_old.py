@@ -7,8 +7,9 @@ import csv
 import re
 
 from textcavator_readers.extract import Combined, Constant, CSV, Metadata, Pass
-from addcorpus.python_corpora.corpus import CSVCorpusDefinition
-from addcorpus.python_corpora.filters import MultipleChoiceFilter, DateFilter
+from addcorpus.python_corpora.corpus import CSVCorpusDefinition, FieldDefinition
+from addcorpus.es_mappings import keyword_mapping
+from addcorpus.python_corpora.filters import MultipleChoiceFilter
 from corpora.parliament.parliament import Parliament
 import corpora.parliament.utils.field_defaults as field_defaults
 from corpora.utils.constants import document_context
@@ -40,7 +41,7 @@ def lookup_variable(metadata_tuple):
         return lookup_dict[name][variable]
 
 def transform_date_to_year(date):
-    if date:
+    if date and 'http' not in date:
         return date[0:4]
     else:
         return None
@@ -57,14 +58,26 @@ def find_current_positions(positions, datestring):
                 continue  # if it cannot convert the dates, do not include the position in the list
             if start_time < date < end_time:
                 current_position_list.append(position)
-        elif 'startTime' in position and datetime.strptime(position['startTime'][:10], "%Y-%m-%d") < date:
-            current_position_list.append(position)
+        elif 'startTime' in position:
+            try:
+                if datetime.strptime(position['startTime'][:10], "%Y-%m-%d") < date:
+                    current_position_list.append(position)
+            except:
+                continue
     return current_position_list
+
+def check_for_gold(positions):
+    for position in positions:
+        if 'gold' in position:
+            return position
 
 def lookup_current_ministerial_position(lookup_tuple):
     name, metadata, date = lookup_tuple
     if name in metadata:
         current_positions = find_current_positions(metadata[name]['positions'], date)
+        gold = check_for_gold(current_positions)
+        if gold:  # if gold-standard manually corrected position, return that always
+            return gold['positionLabel']
         for position in current_positions:
             if position['minister']:
                 return position['positionLabel']
@@ -75,6 +88,8 @@ def lookup_current_parliamentary_position(lookup_tuple):
         current_positions = find_current_positions(metadata[name]['positions'], date)
         for position in current_positions:
             if position['member_parliament']:
+                if re.match(r"member of the \d+.. Parliament of the United Kingdom", position['positionLabel']):
+                    return 'member of the House of Commons'
                 return position['positionLabel']
 
 def lookup_current_party(lookup_tuple):
@@ -88,22 +103,22 @@ def lookup_current_party(lookup_tuple):
                         return position[label]
 
 
-class ParliamentUK(Parliament, CSVCorpusDefinition):
+class ParliamentUKOld(Parliament, CSVCorpusDefinition):
     title = 'People & Parliament (UK)'
     description = "Speeches from the House of Lords and House of Commons"
     min_date = datetime(year=1803, month=1, day=1)
     max_date = datetime(year=2021, month=12, day=31)
-    es_index = 'parliament-uk'
+    es_index = 'parliament-uk-old'
 
     image = 'uk.jpeg'
     languages = ['en']
-    description_page = 'uk.md'
+    description_page = 'uk-old.md'
     field_entry = 'speech_id'
     document_context = document_context()
 
     def sources(self, start, end):
         logger = logging.getLogger('indexing')
-        with open(os.path.join(self.data_directory, 'merged_metadata_twfy_keys.json'), 'r', encoding='utf-8') as file:
+        with open(os.path.join(self.data_directory, 'cleaned_metadata_twfy_keys_w_edu.json'), 'r', encoding='utf-8') as file:
              all_person_metadata = json.load(file)
 
         for csv_file in sorted(glob('{}/*.csv'.format(self.data_directory))):
@@ -209,12 +224,15 @@ class ParliamentUK(Parliament, CSVCorpusDefinition):
     )
     speaker_death_year.visualizations = ['resultscount', 'termfrequency']
 
-    speaker_birthplace = field_defaults.speaker_birthplace()
-    speaker_birthplace.extractor = Combined(
+    speaker_birth_country = field_defaults.speaker_birth_country()
+    speaker_birth_country.extractor = Combined(
         CSV('speaker_name'),
         Metadata('metadata_this_year'),
-        Constant('birthPlaceLabel'),
+        Constant('birthCountry'),
         transform=lookup_variable
+    )
+    speaker_birth_country.search_filter = MultipleChoiceFilter(
+        description="Search only in speeches from speakers from a specific country"
     )
 
     speaker_wikidata = field_defaults.speaker_wikidata()
@@ -261,6 +279,20 @@ class ParliamentUK(Parliament, CSVCorpusDefinition):
     sequence = field_defaults.sequence()
     sequence.extractor = CSV('sequence')
 
+    speaker_education = FieldDefinition(
+        name = "speaker_education",
+        display_name = "Speaker Education",
+        description = "Institutions at which the speaker has studied",
+        es_mapping = keyword_mapping(),
+        extractor=Combined(
+            CSV('speaker_name'),
+            Metadata('metadata_this_year'),
+            Constant('education'),
+            transform=lookup_variable
+        )
+    )
+    speaker_education.search_filter = MultipleChoiceFilter(option_count=1000)
+
     def __init__(self):
         self.fields = [
             self.country, self.date,
@@ -271,9 +303,9 @@ class ParliamentUK(Parliament, CSVCorpusDefinition):
             self.sequence,
             self.speaker, self.speaker_id,
             self.speaker_gender, self.speaker_birth_year,
-            self.speaker_death_year, self.speaker_birthplace,
+            self.speaker_death_year, self.speaker_birth_country,
             self.speaker_wikidata,
             self.ministerial_role,
             self.parliamentary_role,
-            self.party,
+            self.party, self.speaker_education
         ]
