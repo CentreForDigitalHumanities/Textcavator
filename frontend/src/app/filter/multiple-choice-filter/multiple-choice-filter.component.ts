@@ -6,7 +6,6 @@ import { TermsAggregator, TermsResult } from '@models/aggregation';
 import { SearchService } from '@services';
 import { MultipleChoiceFilter, MultipleChoiceFilterOptions } from '@models';
 import { BaseFilterComponent } from '../base-filter.component';
-import { MultiSelectLazyLoadEvent } from 'primeng/multiselect';
 import { actionIcons } from '@app/shared/icons';
 
 type MenuOption = { label: string; value: string; doc_count: number };
@@ -113,6 +112,15 @@ export class MultipleChoiceFilterComponent extends BaseFilterComponent<MultipleC
         this.getOptions();
     }
 
+    formatOptions(results: TermsResult[]): MenuOption[] {
+        return results.map(item => {
+            return {
+                label: item.key,
+                value: item.key,
+                doc_count: item.doc_count,
+            };
+        });
+    }
 
     private async getOptions(): Promise<void> {
         if (this.filter && this.queryModel) {
@@ -121,19 +129,17 @@ export class MultipleChoiceFilterComponent extends BaseFilterComponent<MultipleC
             const queryModel = this.queryModel.clone();
             queryModel.filterForField(this.filter.corpusField).deactivate();
 
-            const parseOption = (item: TermsResult) => ({
-                label: item.key, value: item.key, doc_count: item.doc_count
-            });
             this.searchService.aggregateSearch(
                 queryModel.corpus, queryModel, aggregator
             ).then(result => {
-                console.log(result);
-                this.options.set(_.sortBy(result.map(parseOption), option => option.label));
-                console.log(this.options());
+                const value = this.formatOptions(result);
+                this.options.set(value);
             }
             ).catch(() =>
                 this.options.set([])
             );
+        } else {
+            this.options.set([]);
         }
     }
 }
